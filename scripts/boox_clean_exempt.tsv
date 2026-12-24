@@ -85,3 +85,16 @@ maths/puzzles/putnam/Putnam 2018.pdf	name	# competition problem set: no author f
 theory/other/When China Rules the World - Jacques.pdf	labels	# uncorrected proof: no printed page numbers
 theory/race/Bordering Britain - El-Enany.pdf	labels	# ebook conversion: no printed page numbers
 theory/class/The Professional-Managerial Class - Ehrenreich.pdf	labels-check	# magazine issue: page numbers not picked up by OCR; edge numbers are footnote refs (labels checked by hand)
+economics/Keynes/Where Keynes Went Wrong - Lewis.pdf	labels	# no printed page numbers
+economics/Marx/The Economic and Philosophical Manuscripts of 1844 - Marx.pdf	labels	# no printed page numbers
+economics/marxist/Marx's Theory of Crisis - Clarke.pdf	labels	# no printed page numbers
+economics/other/Capitalism Hits the Fan - Wolff.pdf	labels	# no printed page numbers
+economics/other/Occupy the Economy - Wolff.pdf	labels	# no printed page numbers
+economics/other/Economic interpretation of the US constitution - Beard.pdf	labels	# no printed page numbers
+economics/global south/The Law of Worldwide Value - Amin.pdf	labels-check	# labels checked by hand; printed numbers unreadable to OCR
+economics/other/Petrodollar Recycling and International Markets - Spiro.pdf	labels-check	# labels checked by hand; printed numbers unreadable to OCR
+economics/marxist/The Capitalist Cycle - Maksakovsky.pdf	labels-check	# labels checked by hand on renders; page numbers absent from or garbled in the text layer
+economics/marxist/The Economics of Kalecki - Sawyer.pdf	labels-check	# labels checked by hand on renders; page numbers absent from or garbled in the text layer
+economics/marxist/The Theory of Capitalist Development - Sweezy.pdf	labels-check	# labels checked by hand on renders; page numbers absent from or garbled in the text layer
+economics/other/Capitalist Realism - Fisher.pdf	labels-check	# labels checked by hand on renders; page numbers absent from or garbled in the text layer
+economics/theory/Macroeconomics - Mitchell, Wray.pdf	labels-check	# labels checked by hand on renders; page numbers absent from or garbled in the text layer

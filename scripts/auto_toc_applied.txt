@@ -219,3 +219,30 @@ theory/poulantzas/Fascism and Dictatorship - Poulantzas.pdf
 theory/poulantzas/Political Power and Social Classes - Poulantzas.pdf
 theory/race/Bordering Britain - El-Enany.pdf
 theory/race/Whiteness as Property - Harris.pdf
+economics/Keynes/Keynesianism, Monetarism & the Crisis of the State - Clarke.pdf
+economics/Keynes/Where Keynes Went Wrong - Lewis.pdf
+economics/Marx/The Economic and Philosophical Manuscripts of 1844 - Marx.pdf
+economics/Marx/Theories of Surplus Value 1 - Marx.pdf
+economics/Marx/Theories of Surplus Value 2 - Marx.pdf
+economics/Marx/Theories of Surplus Value 3 - Marx.pdf
+economics/Marx/Wage-Labour and Capital & Value, Price, and Profit - Marx.pdf
+economics/Marx/capital notes/Notes on Capital Vol 2 Ch 21 - George.pdf
+economics/Robinson/The Accumulation of Capital - Robinson.pdf
+economics/Sraffa/Production of Commodities by Means of Commodities - Sraffa.pdf
+economics/Sraffa/Sraffa and Leontief Revisited - Emmenegger.pdf
+economics/global south/Imperialism and Unequal Development - Amin.pdf
+economics/marxist/Beyond Capital - Meszaros.pdf
+economics/marxist/Political Economy - A Beginner's Course - Leontiev.pdf
+economics/marxist/Selected Essays on the Dynamics of the Capitalist Economy 1933-1970 - Kalecki.pdf
+economics/marxist/The Capitalist Cycle - Maksakovsky.pdf
+economics/marxist/The Economics of Global Turbulence - Brenner.pdf
+economics/marxist/The Economics of Kalecki - Sawyer.pdf
+economics/marxist/The Theory of Capitalist Development - Sweezy.pdf
+economics/marxist/transformation problem/Understanding the Marxian Notion of Exploitation - Samuelson.pdf
+economics/monopoly capital/Dynamics of U.S.Capitalism - Sweezy, Magdoff.pdf
+economics/monopoly capital/Imperialism Without Colonies - Magdoff, Foster.pdf
+economics/other/Capitalist Realism - Fisher.pdf
+economics/other/Economic interpretation of the US constitution - Beard.pdf
+economics/other/Empire of Capital - Wood.pdf
+economics/other/Occupy the Economy - Wolff.pdf
+economics/theory/Macroeconomics - Mitchell, Wray.pdf
