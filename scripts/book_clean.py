@@ -12,7 +12,7 @@ count and TOC length must be unchanged. Exempt criteria in
 scripts/boox_clean_exempt.tsv are honoured (no labels where 'labels' is exempt),
 and exemption keys follow a rename.
 """
-import argparse, collections, os, re, shutil, sys, tempfile, zipfile
+import argparse, collections, os, re, shutil, sys, tempfile, unicodedata, zipfile
 sys.path.insert(0, os.path.dirname(__file__)); import anki_utils as a; a.use_venv()
 import fitz
 fitz.TOOLS.mupdf_display_errors(False)
@@ -21,6 +21,10 @@ HERE = os.path.dirname(__file__)
 PLAN = os.path.join(HERE, 'book_clean_plan.tsv')
 EXEMPT = os.path.join(HERE, 'boox_clean_exempt.tsv')
 SRC = os.path.expanduser('~/Proton Drive/books')
+
+
+def nfc(s):
+    return unicodedata.normalize('NFC', s)      # macOS stores names decomposed (й = и + ̆)
 
 
 def load_plan():
@@ -177,7 +181,7 @@ def main():
         p = os.path.join(SRC, old)
         newrel = os.path.join(os.path.dirname(old), new) if new else old
         if not os.path.exists(p) or (new and new != os.path.basename(old)
-                                     and os.path.basename(old) not in os.listdir(os.path.dirname(p))):
+                                     and nfc(os.path.basename(old)) not in map(nfc, os.listdir(os.path.dirname(p)))):
             if new and os.path.exists(os.path.join(SRC, newrel)):
                 renames[old] = newrel              # done on an earlier run
                 continue
