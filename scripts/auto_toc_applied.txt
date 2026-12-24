@@ -308,3 +308,94 @@ history/ussr/stalin/Terror and Democracy in the Age of Stalin - Goldman.pdf
 history/ussr/trials/Report of Court Proceedings 1936 - Trotskyite-Zinovievite Terrorist Centre - USSR.pdf
 history/ussr/trials/Report of Court Proceedings 1937 - Anti-Soviet Trotskyite Centre - USSR.pdf
 history/ussr/trials/Report of Court Proceedings 1938 - Bloc of Rights and Trotskyites - USSR.pdf
+maths/probability/Random Processes - Rosenblatt.pdf
+maths/puzzles/Canterbury Puzzles - Dudeney.pdf
+maths/sets and logic/Categories for the Working Mathematician - Lane.pdf
+maths/sets and logic/Mathematical Logic - Monk.pdf
+maths/topology/Algebraic Topology - Fulton.pdf
+maths/topology/Classical Topology and Combinatorial Group Theory - Stillwell.pdf
+maths/topology/Linear Topological Spaces - Kelley, Namioka, Jr..pdf
+maths/algebra/groups/The Geometry of Discrete Groups - Beardon.pdf
+maths/algebra/groups/The Symmetric Group - Sagan.pdf
+maths/algebra/groups/Topological Methods in Group Theory - Geoghegan.pdf
+maths/algebra/other/Algebraic Functions and Projective Curves - Goldschmidt.pdf
+maths/algebra/other/An Algebraic Introduction to Mathematical Logic - Barnes.pdf
+maths/algebra/other/An Invitation to C_-Algebras - Arveson.pdf
+maths/algebra/other/Applications of Lie Groups to Differential Equations - Olver.pdf
+maths/algebra/other/Associative Algebras - Pierce.pdf
+maths/algebra/other/Banach Algebra Techniques in Operator Theory - Douglas.pdf
+maths/algebra/other/Banach Algebras and Several Complex Variables - Wermer.pdf
+maths/algebra/other/Foundations of Differentiable Manifolds and Lie Groups - Warner.pdf
+maths/algebra/other/Homology Theory - Vick.pdf
+maths/other/Complex Variables - Berenstein.pdf
+maths/other/Convex Polytopes - Kaibel, Klee, Ziegler.pdf
+maths/other/Cyclotomic Fields II - Lang.pdf
+maths/other/Elements of Homotopy Theory - Whitehead.pdf
+maths/other/Introduction to Cyclotomic Fields - Washington.pdf
+maths/other/Introduction to Knot Theory - Crowell.pdf
+maths/other/Lectures on Riemann Surfaces - Forster.pdf
+maths/other/Matrix Analysis - Bhatia.pdf
+maths/other/Moduli of Curves - Harris.pdf
+maths/other/Polynomials and Polynomial Inequalities - Borwein.pdf
+maths/other/Riemann Surfaces - Farkas.pdf
+maths/other/Sequences and Series in Banach Spaces - Diestel.pdf
+maths/algebra/other/Introduction to Affine Group Schemes - Waterhouse.pdf
+maths/algebra/other/Linear Algebra - Greub.pdf
+maths/algebra/other/One-Parameter Semigroups for Linear Evolution Equations - Engel.pdf
+maths/algebra/other/SL2(R) - Lang.pdf
+maths/algebra/other/Several Complex Variables and Banach Algebras - Alexander.pdf
+maths/algebra/rings/A First Course in Noncommutative Rings - Lam.pdf
+maths/finance/The Complete Guide to Option Pricing Formulas - Haug.pdf
+maths/function/A Course in Functional Analysis - Conway.pdf
+maths/function/Bounded Analytic Functions - Garnett.pdf
+maths/function/Foundations of Hyperbolic Manifolds - Ratcliffe.pdf
+maths/function/Fourier Analysis and Its Applications - Vretblad.pdf
+maths/function/Holomorphic Functions and Integral Representations in Several Complex Variables - Range.pdf
+maths/number/Modular Functions and Dirichlet Series in Number Theory - Apostol.pdf
+maths/number/Multiplicative Number Theory - Davenport.pdf
+maths/number/Number Theory II - Cohen.pdf
+maths/number/Numbers - Ebbinghaus, Hermes, Hirzebruch.pdf
+maths/number/Problems in Analytic Number Theory - Murty.pdf
+maths/number/p-adic Numbers, p-adic Analysis, and Zeta-Functions - Koblitz.pdf
+maths/other/A Course in Arithmetic - Serre.pdf
+maths/other/A Course in Simple-Homotopy Theory - Cohen.pdf
+maths/other/A Course in p-adic Analysis - Robert.pdf
+maths/other/An Introduction to Banach Space Theory - Megginson.pdf
+maths/other/An Introduction to Convex Polytopes - Brøndsted.pdf
+maths/other/Analysis Now - Pedersen.pdf
+maths/algebra/algebraic geometry/Algebraic Geometry - Harris.pdf
+maths/algebra/algebraic geometry/Algebraic Geometry - Hartshorne.pdf
+maths/algebra/algebraic geometry/Elementary Algebraic Geometry - Kendig.pdf
+maths/algebra/fields/Cyclotomic Fields - Lang.pdf
+maths/algebra/fields/Cyclotomic Fields I and II - Lang.pdf
+maths/algebra/fields/Field and Galois Theory - Morandi.pdf
+maths/algebra/fields/Introduction to Cyclotomic Fields - Washington.pdf
+maths/algebra/groups/A Course in the Theory of Groups - Robinson.pdf
+maths/algebra/groups/Basic Theory of Algebraic Groups and Lie Algebras - Hochschild.pdf
+maths/algebra/groups/Cohomology of Groups - Brown.pdf
+maths/algebra/groups/Finite Reflection Groups - Grove.pdf
+maths/algebra/groups/Representations of Compact Lie Groups - Bröcker.pdf
+maths/function/Introduction to Smooth Manifolds - Lee.pdf
+maths/function/Theory of Complex Functions - Remmert.pdf
+maths/function/Weakly Differentiable Functions - Ziemer.pdf
+maths/geometry/A Course in Differential Geometry - Klingenberg.pdf
+maths/geometry/Tensor Geometry - Dodson.pdf
+maths/graph/Combinatorics with Emphasis on the Theory of Graphs - Graver.pdf
+maths/mechanics/Classical Mechanics - Goldstein.pdf
+maths/number/A Classical Introduction to Modern Number Theory - Ireland.pdf
+maths/number/A Course in Computational Algebraic Number Theory - Cohen.pdf
+maths/number/A Course in Number Theory and Cryptography - Koblitz.pdf
+maths/number/Advanced Topics in the Arithmetic of Elliptic Curves - Silverman.pdf
+maths/number/Elliptic Curves - Husemoller.pdf
+maths/other/Several Complex Variables - Grauert.pdf
+maths/other/Stable Mappings and Their Singularities - Golubitsky.pdf
+maths/other/The Arithmetic of Dynamical Systems - Silverman.pdf
+maths/other/The Mathematics of Poker - Chen, Ankenman.pdf
+maths/physics/The Feynman Lectures on Physics 1 - Feynman.pdf
+maths/physics/The Feynman Lectures on Physics 2 - Feynman.pdf
+maths/physics/The Feynman Lectures on Physics 3 - Feynman.pdf
+maths/probability/Brownian Motion and Stochastic Calculus - Karatzas.pdf
+maths/probability/Integration and Probability - Malliavin.pdf
+maths/probability/Measure Theory - Halmos.pdf
+maths/probability/Measure and Category - Oxtoby.pdf
+maths/probability/Principles of Random Walk - Spitzer.pdf
