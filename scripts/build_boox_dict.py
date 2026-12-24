@@ -103,10 +103,11 @@ def forms_html(e, forms):
                 rows.append((c, sg, pl))
         if rows:
             has_sg = any(r[1] for r in rows); has_pl = any(r[2] for r in rows)
-            head = '<tr><th></th>' + ('<th>sg</th>' if has_sg else '') + ('<th>pl</th>' if has_pl else '') + '</tr>'
-            body = ''.join(f'<tr><td><b>{c}</b></td>' + (f'<td>{sg}</td>' if has_sg else '')
-                           + (f'<td>{pl}</td>' if has_pl else '') + '</tr>' for c, sg, pl in rows)
-            return f'<table border="1" cellpadding="3" style="border-collapse:collapse">{head}{body}</table>'
+            pad = lambda x: f'<td style="padding:2px 6px">&nbsp;{x}&nbsp;</td>'   # Boox ignores cellpadding
+            head = '<tr><td></td>' + (pad('<b>sg</b>') if has_sg else '') + (pad('<b>pl</b>') if has_pl else '') + '</tr>'
+            body = ''.join('<tr>' + pad(f'<b>{c}</b>') + (pad(sg) if has_sg else '')
+                           + (pad(pl) if has_pl else '') + '</tr>' for c, sg, pl in rows)
+            return f'<table border="1" cellpadding="4" style="border-collapse:collapse">{head}{body}</table>'
     elif pos == 'verb':
         fin = [(f, t) for f, t in tab if not f.startswith(('бу́д', 'буд'))]
         for tense, lab in (('present', 'pres'), ('future', 'fut')):
