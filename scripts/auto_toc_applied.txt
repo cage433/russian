@@ -181,3 +181,15 @@ maths/other/Theory of Bergman Spaces - Hedenmalm, Korenblum, Zhu.pdf
 maths/sets and logic/Introduction to Coding Theory - Lint.pdf
 economics/marxist/Capitalist Crises - Britton.pdf
 history/communism/Anton Pannekoek and the Socialism of Workers Self Emancipation - Gerber.pdf
+history/usa/race/Black Women in White America - Lerner.pdf
+maths/algebra/fields/Field Theory - Roman.pdf
+maths/algebra/fields/Galois Theory - Escofier.pdf
+maths/algebra/other/Algebra - Adkins.pdf
+maths/algebra/other/Introduction to Algebraic and Abelian Functions - Lang.pdf
+maths/algebra/other/Singular Homology Theory - Massey.pdf
+maths/function/Fourier Series, Volume 2 - Edwards.pdf
+maths/geometry/Metric Structures in Differential Geometry - Walschap.pdf
+maths/number/Algebraic Number Theory - Lang.pdf
+maths/other/Advanced Mathematical Analysis - Beals.pdf
+maths/other/Complex Analysis - Gilman, Kra, Rodriguez.pdf
+maths/other/Essentials of Integration Theory for Analysis - Stroock.pdf
