@@ -82,3 +82,6 @@ maths/puzzles/putnam/Putnam 2015.pdf	name	# competition problem set: no author f
 maths/puzzles/putnam/Putnam 2016.pdf	name	# competition problem set: no author for the file name
 maths/puzzles/putnam/Putnam 2017.pdf	name	# competition problem set: no author for the file name
 maths/puzzles/putnam/Putnam 2018.pdf	name	# competition problem set: no author for the file name
+theory/other/When China Rules the World - Jacques.pdf	labels	# uncorrected proof: no printed page numbers
+theory/race/Bordering Britain - El-Enany.pdf	labels	# ebook conversion: no printed page numbers
+theory/class/The Professional-Managerial Class - Ehrenreich.pdf	labels-check	# magazine issue: page numbers not picked up by OCR; edge numbers are footnote refs (labels checked by hand)

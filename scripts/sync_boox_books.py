@@ -85,7 +85,9 @@ def label_agreement(doc):
         # ("32|ГЛАВА 1" -> "З21ГЛАВА1"), so look for the label in the squashed edge too
         lab = pg.get_label()
         squashed = re.sub(r'\s', '', edge).replace('З', '3').replace('О', '0').replace('s', '5')
-        agree += lab in nums or (lab.isdigit() and lab in squashed)
+        # two-up scans carry one label per spread, "42-43": either half may be the printed one
+        parts = lab.split('-') if re.fullmatch(r'\d+-\d+', lab) else [lab]
+        agree += any(p in nums or (p.isdigit() and p in squashed) for p in parts)
     return agree / seen if seen >= 10 else None
 
 

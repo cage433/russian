@@ -200,3 +200,22 @@ theory/marxism/Marx, Marginalism and Modern Sociology - Clarke.pdf
 theory/class/The Professional-Managerial Class - Ehrenreich.pdf
 theory/colonialism/Handbook of Revolutionary Warfare - Nkrumah.pdf
 theory/macnair/Revolutionary Strategy - Macnair.pdf
+theory/draper/Karl Marx's Theory of Revolution 1 - The State and Bureaucracy - Draper.pdf
+theory/draper/Karl Marx's Theory of Revolution 2 - The Politics of Social Classes - Draper.pdf
+theory/draper/Karl Marx's Theory of Revolution 3 - The Dictatorship of the Proletariat - Draper.pdf
+theory/draper/Karl Marx's Theory of Revolution 4 - Critique of Other Socialisms - Draper.pdf
+theory/draper/Karl Marx's Theory of Revolution 5 - War and Revolution - Draper.pdf
+theory/colonialism/Neo-Colonialism - The Last Stage of Imperialism - Nkrumah.pdf
+theory/colonialism/Nkrumah and the Ghana Revolution - James.pdf
+theory/marxism/The Logic of Imperialism - Szymanski.pdf
+theory/marxism/The Political Ideas of Marx and Engels I - Hunt.pdf
+theory/marxism/The Political Ideas of Marx and Engels II - Hunt.pdf
+theory/milliband/Marxism and Politics - Miliband.pdf
+theory/milliband/Parliamentary Socialism - Miliband.pdf
+theory/milliband/The State in Capitalist Society - Miliband.pdf
+theory/other/Global Gamble - Washington's World Dominance - Gowan.pdf
+theory/other/When China Rules the World - Jacques.pdf
+theory/poulantzas/Fascism and Dictatorship - Poulantzas.pdf
+theory/poulantzas/Political Power and Social Classes - Poulantzas.pdf
+theory/race/Bordering Britain - El-Enany.pdf
+theory/race/Whiteness as Property - Harris.pdf
