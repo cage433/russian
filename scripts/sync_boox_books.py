@@ -180,7 +180,10 @@ def main():
         sys.exit('No Boox over adb: plug it in and turn on USB debug mode.')
     have = device_set(a_.dest, sub)
     push = [rel for rel, sz in clean.items() if have.get(rel) != sz]
-    extra = sorted(set(have) - set(clean))
+    # /sdcard is case-insensitive: a case-only rename (spirit -> Spirit) leaves the old
+    # spelling listed, and deleting it would delete the new file
+    lower_clean = {r.lower() for r in clean}
+    extra = sorted(r for r in set(have) - set(clean) if r.lower() not in lower_clean)
     for rel in push:
         print(f"{'update' if rel in have else 'new   '} {rel}  ({clean[rel] / 1048576:.1f} MB)")
     for rel in extra:
