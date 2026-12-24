@@ -213,7 +213,7 @@ theory/marxism/The Political Ideas of Marx and Engels II - Hunt.pdf
 theory/milliband/Marxism and Politics - Miliband.pdf
 theory/milliband/Parliamentary Socialism - Miliband.pdf
 theory/milliband/The State in Capitalist Society - Miliband.pdf
-theory/other/Global Gamble - Washington's World Dominance - Gowan.pdf
+theory/other/The Global Gamble - Washington's Faustian Bid for World Dominance - Gowan.pdf
 theory/other/When China Rules the World - Jacques.pdf
 theory/poulantzas/Fascism and Dictatorship - Poulantzas.pdf
 theory/poulantzas/Political Power and Social Classes - Poulantzas.pdf
