@@ -23,6 +23,7 @@ import fitz
 fitz.TOOLS.mupdf_display_errors(False)
 import book_clean as bc
 
+TOLERANT = '--tolerant' in sys.argv
 CONTENTS = re.compile(r'^\s*(table of\s+)?contents\s*$|^\s*(оглавление|содержание)\s*$', re.I)
 ROMAN = re.compile(r'^[ivxlcdm]+$', re.I)
 FRONT = re.compile(r'^(preface|foreword|acknowledg|list of|note on|notes on|abbreviations|'
@@ -138,8 +139,12 @@ def found_near(doc, idx, title):
 
 
 def clean_title(t):
+    t = re.sub(r'(\s*[.·…]){2,}.*$', '', t)                       # dot leaders and whatever follows
+    t = re.sub(r'\s+\d{1,4}$', '', t)                              # a page number glued on the end
+    t = re.sub(r'^[\W_]+(?=\w)', '', t)                             # stray leading punctuation (":35.B")
+    t = re.sub(r'\bC\s(hapter|HAPTER)\b', r'C\1', t)                # OCR "C hapter"
     t = re.sub(r'^(chapter\s+)?(\d+)\s*[—–\-.:]\s*', r'\2 ', t, flags=re.I)
-    return re.sub(r'\s+', ' ', t).strip()
+    return re.sub(r'\s+', ' ', t).strip(' ,;:-')
 
 
 def build(doc):
@@ -162,7 +167,11 @@ def build(doc):
             rows.append([title, j])                 # only verified entries are kept: running heads,
                                                     # ISBN lines and OCR junk never verify
     nmapped = sum(1 for t, num in entries if pm.get(num.lower()) is not None)
+    if TOLERANT:
+        rows = [[clean_title(t), i] for t, i in rows]
     bad = [t for t, _ in rows if junk(t)]
+    if TOLERANT and len(rows) - len(bad) >= 5:
+        rows = [r for r in rows if not junk(r[0])]; ok -= len(bad); bad = []
     if len(bad) > 0.15 * len(rows):
         return None, f'{ok} verified but {len(bad)} untidy titles (e.g. {bad[0][:40]!r})'
     if bad:                                          # a few junk lines: drop them, keep the rest
@@ -203,7 +212,10 @@ def build(doc):
 
 
 def main():
-    args = [x for x in sys.argv[1:] if not x.startswith('--')]
+    global SAVE
+    argv = sys.argv[1:]
+    SAVE = argv[argv.index('--save') + 1] if '--save' in argv else None
+    args = [x for i, x in enumerate(argv) if not x.startswith('--') and not (i and argv[i-1] == '--save')]
     apply = '--apply' in sys.argv
     for rel in args:
         p = os.path.join(bc.SRC, rel)
@@ -224,6 +236,10 @@ def main():
             print(f'SKIP      {rel}: {why}'); continue
         print(f"{'APPLY' if apply else 'OK   '}     {rel}: {why}, {len(toc)} entries; L1: " +
               ' | '.join(t for l, t, _ in toc if l == 1)[:300])
+        if SAVE:
+            import json
+            os.makedirs(SAVE, exist_ok=True)
+            json.dump({'rel': rel, 'why': why, 'toc': toc}, open(os.path.join(SAVE, re.sub(r'[/ ]', '_', rel) + '.json'), 'w'), ensure_ascii=False)
         if apply:
             doc.set_toc(toc); doc.saveIncr(); doc.close()
             chk = fitz.open(p); assert len(chk) == n and len(chk.get_toc()) == len(toc); chk.close()

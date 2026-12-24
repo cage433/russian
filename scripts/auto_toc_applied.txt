@@ -165,3 +165,17 @@ maths/topology/Geometric Topology in Dimensions 2 and 3 - Moise.pdf
 maths/topology/Introduction to Topological Manifolds - Lee.pdf
 maths/topology/Topological Vector Spaces - Schaefer.pdf
 maths/topology/Topology and Geometry - Bredon.pdf
+economics/monopoly capital/Monopoly Capital - Baran, Sweezy.pdf
+history/uk/labour party/A History of the British Labour Party - Thorpe.pdf
+maths/algebra/algebraic geometry/Using Algebraic Geometry - Cox, Little, OShea.pdf
+maths/algebra/groups/Combinatorics of Coxeter Groups - Bjorner.pdf
+maths/algebra/groups/Permutation Groups - Dixon.pdf
+maths/algebra/groups/The Finite Simple Groups - Wilson.pdf
+maths/algebra/other/Algebraic Theories - Manes.pdf
+maths/function/Functions of One Complex Variable - Conway.pdf
+maths/function/Functions of One Complex Variable I - Conway.pdf
+maths/number/Elementary Methods in Number Theory - Nathanson.pdf
+maths/other/An Introduction to Knot Theory - Lickorish.pdf
+maths/other/Buildings - Abramenko.pdf
+maths/other/Theory of Bergman Spaces - Hedenmalm, Korenblum, Zhu.pdf
+maths/sets and logic/Introduction to Coding Theory - Lint.pdf
