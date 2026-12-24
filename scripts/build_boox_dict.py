@@ -109,37 +109,36 @@ def forms_html(e, forms):
                            + (pad(pl) if has_pl else '') + '</tr>' for c, sg, pl in rows)
             return f'<table border="1" cellpadding="4" style="border-collapse:collapse">{head}{body}</table>'
     elif pos == 'verb':
-        fin = [(f, t) for f, t in tab if not f.startswith(('бу́д', 'буд'))]
-        pad = lambda x: f'<td style="padding:2px 6px">&nbsp;{x}&nbsp;</td>'
-        sect = lambda x: f'<tr><td colspan="2" style="padding:2px 6px">&nbsp;<b><i>{x}</i></b>&nbsp;</td></tr>'
-        rows = []
-        for tense, lab in (('present', 'present'), ('future', 'future')):
-            cells = [pick(fin, {p, n, tense}) for p, n in PERSONS]
-            if any(cells):
-                rows.append(sect(lab))
-                rows += ['<tr>' + pad(f'<b>{who}</b>') + pad(c) + '</tr>'
-                         for who, c in zip(('я', 'ты', 'он', 'мы', 'вы', 'они'), cells) if c]
-        past = [(g[0], pick(fin, {g, 'past', 'singular'})) for g in ('masculine', 'feminine', 'neuter')]
-        past.append(('pl', pick(fin, {'past', 'plural'})))
-        if any(c for _, c in past):
-            rows.append(sect('past'))
-            rows += ['<tr>' + pad(f'<b>{lab}</b>') + pad(c) + '</tr>' for lab, c in past if c]
-        imp = [('sg', pick(fin, {'imperative', 'singular'})), ('pl', pick(fin, {'imperative', 'plural'}))]
-        if any(c for _, c in imp):
-            rows.append(sect('imperative'))
-            rows += ['<tr>' + pad(f'<b>{lab}</b>') + pad(c) + '</tr>' for lab, c in imp if c]
-        parts = []
-        for need, lab in (({'active', 'present'}, 'act pres'), ({'active', 'past'}, 'act past'),
-                          ({'passive', 'present'}, 'pass pres'), ({'passive', 'past'}, 'pass past'),
-                          ({'adverbial', 'present'}, 'adv pres'), ({'adverbial', 'past'}, 'adv past')):
-            w = pick(fin, need | {'participle'})
-            if w:
-                parts.append('<tr>' + pad(f'<b>{lab}</b>') + pad(w) + '</tr>')
-        if parts:
-            rows.append(sect('participles'))
-            rows += parts
-        if rows:
-            return f'<table border="1" cellpadding="4" style="border-collapse:collapse">{"".join(rows)}</table>'
+        # Laid out like Wiktionary's ru-conj table.
+        td = lambda x, extra='': f'<td{extra} style="padding:2px 6px">&nbsp;{x or "—"}&nbsp;</td>'
+        th = lambda x, extra='': f'<td{extra} style="padding:2px 6px">&nbsp;<b>{x}</b>&nbsp;</td>'
+        tr = lambda *cells: '<tr>' + ''.join(cells) + '</tr>'
+        pres = [pick(tab, {p, n, 'present'}) for p, n in PERSONS]
+        fut = [pick(tab, {p, n, 'future'}) for p, n in PERSONS]
+        if not any(pres) and not any(fut):
+            return ''
+        cols = [(lab, f) for lab, f in (('present', pres), ('future', fut)) if any(f)]
+        span = f' colspan="{len(cols)}"' if len(cols) > 1 else ''
+        rows = [tr(th('infinitive'), td(pick(tab, {'infinitive'}), span))]
+        rows.append(tr(th(''), th('present'), th('past')))
+        for kind in ('active', 'passive', 'adverbial'):
+            rows.append(tr(th(kind), td(pick(tab, {kind, 'present', 'participle'})),
+                           td(pick(tab, {kind, 'past', 'participle'}))))
+        rows.append(tr(th(''), *[th(lab) for lab, _ in cols]))
+        for i, who in enumerate(('я', 'ты', 'он / она́ / оно́', 'мы', 'вы', 'они́')):
+            rows.append(tr(th(who), *[td(f[i]) for _, f in cols]))
+        rows.append(tr(th(''), th('singular'), th('plural')))
+        rows.append(tr(th('imperative'), td(pick(tab, {'imperative', 'singular'})),
+                       td(pick(tab, {'imperative', 'plural'}))))
+        rows.append(tr(th('past'), th('singular'), th('plural')))
+        pl = pick(tab, {'past', 'plural'})
+        for j, (g, lab) in enumerate((('masculine', 'm (я, ты, он)'), ('feminine', 'f (я, ты, она́)'),
+                                      ('neuter', 'n (оно́)'))):
+            cells = [th(lab), td(pick(tab, {g, 'past', 'singular'}))]
+            if j == 0:
+                cells.append(td(pl, ' rowspan="3"'))
+            rows.append(tr(*cells))
+        return f'<table border="1" cellpadding="4" style="border-collapse:collapse">{"".join(rows)}</table>'
     elif pos == 'adj':
         nom = [pick(tab, {g, 'nominative'}, ('accusative',)) for g in ('masculine', 'feminine', 'neuter')]
         nom.append(pick(tab, {'nominative', 'plural'}, ('accusative',)))
