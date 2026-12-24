@@ -333,7 +333,9 @@ def main():
             if is_stub(e):
                 lem = [unstress(fo['word']) for s in e['senses'] for fo in (s.get('form_of') or []) if fo.get('word')]
                 glosses = [(s.get('raw_glosses') or s.get('glosses') or [''])[0] for s in e['senses']]
-                stubs.append((w, head_info(e)[0], lem, glosses))
+                # a participle / superlative entry has its own declension: изображены, важнейшего
+                sforms = [f for f, t in good_forms(e) if t & INFL and ' ' not in f]
+                stubs.append((w, head_info(e)[0], lem, glosses, sforms))
                 continue
             if only is not None and w not in only:
                 continue
@@ -353,10 +355,12 @@ def main():
                     aliases[form].add(w)
 
     also = defaultdict(list)
-    for w, stressed, lems, glosses in stubs:
+    for w, stressed, lems, glosses, sforms in stubs:
         for lem in lems:
             if lem in articles:
                 aliases[w].add(lem); aliases[stressed].add(lem)
+                for f in sforms:
+                    aliases[f].add(lem)
         if w in articles:                 # сорока (magpie) is also gen. of сорок
             for g in glosses:
                 if g and g not in also[w]:
