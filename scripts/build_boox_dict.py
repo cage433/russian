@@ -192,6 +192,31 @@ def is_stub(e):
     return bool(ss) and all(s.get('form_of') or 'form-of' in (s.get('tags') or []) for s in ss)
 
 
+# ' (delítʹ)' after a Russian word: Wiktionary's transliteration, clutter on the Boox.
+TRANSLIT = re.compile("(?<=[А-Яа-яЁё\u0301\u0300]) \\([A-Za-z\u00C0-\u024Fʹʺ' -]+\\)")
+CYR_WORD = re.compile('[А-Яа-яЁё][А-Яа-яЁё\u0301\u0300-]*')
+
+
+def linkify(piece, self_word, heads):
+    """Link Russian words in the definitions (<ol>) and 'also:' lines to their
+    own entries, e.g. 'passive of дели́ть'. Header and forms tables untouched."""
+    def words(text):
+        def sub(m):
+            t = m.group(0); key = unstress(t)
+            if key != self_word and key in heads:
+                return f'<a href="bword://{key}">{t}</a>'
+            return t
+        return CYR_WORD.sub(sub, text)
+
+    def region(m):
+        parts = re.split(r'(<[^>]+>)', m.group(0))
+        return ''.join(x if x.startswith('<') else words(x) for x in parts)
+
+    if piece.startswith('<i>also:</i>'):
+        return region(re.match(r'.*', piece, re.S))
+    return re.sub(r'<ol>.*?</ol>', region, piece, flags=re.S)
+
+
 def sd_key(b):
     return (b.lower(), b)          # g_ascii_strcasecmp, then strcmp
 
@@ -253,7 +278,7 @@ def main():
     with open(base + '.dict', 'wb') as df:
         off = 0
         for w in heads:
-            data = '<hr>'.join(articles[w]).encode()
+            data = '<hr>'.join(linkify(TRANSLIT.sub('', x), w, pos) for x in articles[w]).encode()
             df.write(data)
             idx += w.encode() + b'\0' + struct.pack('>II', off, len(data))
             off += len(data)
