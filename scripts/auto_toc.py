@@ -194,10 +194,18 @@ def main():
     apply = '--apply' in sys.argv
     for rel in args:
         p = os.path.join(bc.SRC, rel)
-        doc = fitz.open(p)
+        try:
+            doc = fitz.open(p)
+        except Exception as err:
+            print(f'SKIP      {rel}: unreadable ({err.__class__.__name__})'); continue
+        if not doc.is_pdf:
+            print(f'SKIP      {rel}: not a PDF (EPUB TOCs need the /book-toc EPUB path)'); continue
         if doc.get_toc():
             print(f'has TOC   {rel}'); continue
-        toc, why = build(doc)
+        try:
+            toc, why = build(doc)
+        except Exception as err:
+            print(f'SKIP      {rel}: error {err.__class__.__name__}: {err}'); continue
         n = len(doc)
         if not toc:
             print(f'SKIP      {rel}: {why}'); continue
