@@ -95,6 +95,8 @@ def check(path, rel, exempt=()):
         doc = fitz.open(path)
     except Exception as ex:
         return [f'unreadable ({ex.__class__.__name__})']
+    if path.lower().endswith('.pdf') and not doc.is_pdf:
+        return [f'not really a PDF ({doc.metadata.get("format") or "unknown format"})']
     with doc:
         if 'toc' not in exempt and not doc.get_toc():
             fails.append('toc')

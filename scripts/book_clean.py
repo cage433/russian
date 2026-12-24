@@ -204,10 +204,13 @@ def main():
         print(desc)
         if not a_.apply:
             continue
-        if p.lower().endswith('.pdf'):
-            set_pdf(p, title, author, labels)
-        else:
-            set_epub(p, title, author)
+        try:
+            if p.lower().endswith('.pdf'):
+                set_pdf(p, title, author, labels)
+            else:
+                set_epub(p, title, author)
+        except Exception as err:                     # broken file: report, leave it alone
+            print(f'BROKEN {old}: {err.__class__.__name__}: {err}'); continue
         if new and new != os.path.basename(old):
             q = os.path.join(os.path.dirname(p), new)
             if os.path.exists(q) and not os.path.samefile(p, q):

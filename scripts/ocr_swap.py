@@ -46,6 +46,13 @@ def main():
         if not os.path.exists(bak):
             shutil.move(orig, bak)
         shutil.copy2(new, orig)
+        # carry over metadata and page labels set on the original after the OCR copy was made
+        old = fitz.open(bak); meta, labels = old.metadata or {}, old.get_page_labels(); old.close()
+        d = fitz.open(orig)
+        d.set_metadata({k: v for k, v in meta.items() if k in ('title', 'author', 'subject', 'keywords', 'creator', 'producer', 'creationDate', 'modDate') and v})
+        if labels:
+            d.set_page_labels(labels)
+        d.saveIncr(); d.close()
         print(f'swapped       {rel}')
 
 
