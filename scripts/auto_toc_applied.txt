@@ -246,3 +246,65 @@ economics/other/Economic interpretation of the US constitution - Beard.pdf
 economics/other/Empire of Capital - Wood.pdf
 economics/other/Occupy the Economy - Wolff.pdf
 economics/theory/Macroeconomics - Mitchell, Wray.pdf
+history/africa/rodney/How Europe Underdeveloped Africa - Rodney.pdf
+history/ali/The Idea of Communism - Ali.pdf
+history/capitalism/Civilization and Capitalism I - The Structure of Everyday Life - Braudel.pdf
+history/capitalism/Civilization and Capitalism III - The Perspective of the World - Braudel.pdf
+history/capitalism/The Brenner Debate - Agrarian Class Structure - Aston.pdf
+history/communism/Who Paid the Piper - Saunders.pdf
+history/france/A Short History of the French Revolution 1789-1799 - Soboul.pdf
+history/france/French Revolution, 1787-99 - Soboul.pdf
+history/france/Strange Defeat - Bloch.pdf
+history/france/The French Revolution - Mathiez.pdf
+history/germany/Hitler's Shadow - Nazi War Criminals, U.S. Intelligence, and the Cold War - Breitman.pdf
+history/horne/Class Struggle in Hollywood, 1930-1950 - Horne.pdf
+history/horne/Cold War in a Hot Zone - Horne.pdf
+history/horne/Race War! White Supremacy and the Japanese Attack on the British Empire - Horne.pdf
+history/korea/Everyday Life in the North Korean Revolution, 1945–1950 - Kim.pdf
+history/marx/Critique of the Gotha Programme - Marx.pdf
+history/marx/The Civil War in France, The Paris Commune - Marx.pdf
+history/middle east/Defeat Why They Lost Iraq - Steele.pdf
+history/other/The Snipers Massacre on the Maidan in Ukraine - Katchanowski.pdf
+history/slavery/The Making of New World Slavery 1492-1800 - Blackburn.pdf
+history/slavery/The Many-Headed Hydra - Linebaugh.pdf
+history/sumption/Vol 1 - Trial by battle.pdf
+history/sumption/Vol 4 - Cursed Kings.pdf
+history/uk/anglo-saxon/Britain after Rome - 400-1070 - Fleming.pdf
+history/uk/anglo-saxon/Gildas - Giles.pdf
+history/uk/labour party/The Labour Party - A Marxist History - Cliff.pdf
+history/uk/other/English Reformations - Haigh.pdf
+history/uk/peasants revolt/The Peasants Revolt - Mbeki.pdf
+history/usa/indigenous/1493 - Uncovering the New World Columbus Created - Mann.pdf
+history/usa/race/The Wages of Whiteness - Roediger.pdf
+history/ussr/carr/Foundations of a Planned Economy 1926–29 1-1 - Carr.pdf
+history/ussr/carr/Foundations of a Planned Economy 1926–29 1-2 - Carr.pdf
+history/ussr/carr/Foundations of a Planned Economy 1926–29 3-2 - Carr, Davies.pdf
+history/ussr/carr/Foundations of a Planned Economy 1926–29 3-3 - Carr.pdf
+history/ussr/carr/Socialism in One Country 1924–26 1 - Carr.pdf
+history/ussr/carr/Socialism in One Country 1924–26 2 - Carr.pdf
+history/ussr/carr/Socialism in One Country 1924–26 3-1 - Carr.pdf
+history/ussr/carr/Socialism in One Country 1924–26 3-2 - Carr.pdf
+history/ussr/carr/The Industrialisation of Soviet Russia 1 1929-30 - Carr.pdf
+history/ussr/carr/The Industrialisation of Soviet Russia 2 - Carr.pdf
+history/ussr/carr/The Industrialisation of Soviet Russia 3 - Carr.pdf
+history/ussr/economics/The Soviets Monetary Experience - Nenovsky.pdf
+history/ussr/furr/Evidence of Leon Trotsky's Collaboration - Furr.pdf
+history/ussr/furr/The Fraud of the Dewey Commission - Furr.pdf
+history/ussr/furr/The Mystery of the Katyn Massacre - Furr.pdf
+history/ussr/furr/Trotsky's Amalgams - Bessler.pdf
+history/ussr/lenin/Lenin Rediscovered  - What Is to Be Done In Context - Lih.pdf
+history/ussr/lenin/Lenin's Political Thought - Harding.pdf
+history/ussr/other/Is the Red Flag Flying - Szymanski.pdf
+history/ussr/other/Outline History of the CPSU - Popov.pdf
+history/ussr/other/Soviet Communism, A New Civilization - Webb.pdf
+history/ussr/other/The Bolsheviks and the World War - Gankin.pdf
+history/ussr/other/The Great Conspiracy Against Russia - Sayers.pdf
+history/ussr/other/The Soviet Union since Stalin - Cohen.pdf
+history/ussr/revolution/My Reminiscences of the Russian Revolution - Price.pdf
+history/ussr/revolution/The Russian Revolution 2 - Chamberlin.pdf
+history/ussr/stalin/Another View of Stalin - Martens.pdf
+history/ussr/stalin/Stalinist Terror - New Perspectives - Getty.pdf
+history/ussr/stalin/Terror and Democracy in the Age of Stalin - Goldman.pdf
+history/ussr/trials/Report of Court Proceedings 1936 - Trotskyite-Zinovievite Terrorist Centre - USSR.pdf
+history/ussr/trials/Report of Court Proceedings 1937 - Anti-Soviet Trotskyite Centre - USSR.pdf
+history/ussr/trials/Report of Court Proceedings 1938 - Bloc of Rights and Trotskyites - USSR.pdf
