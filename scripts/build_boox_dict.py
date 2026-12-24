@@ -164,6 +164,8 @@ def article(e):
         return None
     body = hdr + '<ol>' + ''.join(f'<li>{html.escape(g)}</li>' for g in senses) + '</ol>'
     fh = forms_html(e, forms)
+    if fh.startswith('<table'):
+        fh = '<br>' + fh                  # blank line before the declension table
     return body + fh if fh else body
 
 
