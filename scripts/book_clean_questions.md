@@ -20,6 +20,14 @@ Running log while cleaning the library unattended (started 2026-12-24). Each ite
   Engels.pdf`, `Works NN - Stalin.pdf`, `Selected Works N - Mao.pdf`. MECW 8/11/31/35/36/37 had wrong page
   labels (≈1% match) — regenerated (96–100%). *Accumulation of Capital* labels had a literal "<FEFF>" prefix — stripped.
 
+- theory: author corrections from title pages — *Beyond Capital* is Lebowitz (file said Clarke); *Nkrumah* (James)
+  is C. L. R. James's *Nkrumah and the Ghana Revolution*; *The Case against the PMC* is Catherine Liu's *Virtue Hoarders*;
+  *Black Women's Lives in Britain* is *The Heart of the Race* (Bryan, Dadzie, Scafe). Draper volumes renamed
+  `Karl Marx's Theory of Revolution N - <subtitle> - Draper.pdf`. Catalyst issues renamed `Catalyst Vol N No M.epub`
+  (name rule exempted: a journal has no author). *Bringing It All Back Home* attributed to Fraad, Resnick, Wolff — check.
+- Auto TOCs applied (verified against the pages): Grohmann *Ethics of Space*, Postone *Time, Labor…*, Cohen
+  *On the Currency of Egalitarian Justice*; hand-built: *The Essential Rosa Luxemburg*.
+
 ## Progress
 - russian, philosophy, fiction (bar Spin), texts (bar Essential Rosa Luxemburg: OCR done, TOC pending): clean, mirrored to Dropbox.
 - Next: theory → history → economics → maths. TOCs for these are built by `scripts/auto_toc.py` (printed contents
