@@ -193,3 +193,10 @@ maths/number/Algebraic Number Theory - Lang.pdf
 maths/other/Advanced Mathematical Analysis - Beals.pdf
 maths/other/Complex Analysis - Gilman, Kra, Rodriguez.pdf
 maths/other/Essentials of Integration Theory for Analysis - Stroock.pdf
+theory/marxism/Historical Materialism - Cornforth.pdf
+theory/marxism/Materialism and the Dialectical Method - Cornforth.pdf
+theory/marxism/History, Labour, and Freedom - Cohen.pdf
+theory/marxism/Marx, Marginalism and Modern Sociology - Clarke.pdf
+theory/class/The Professional-Managerial Class - Ehrenreich.pdf
+theory/colonialism/Handbook of Revolutionary Warfare - Nkrumah.pdf
+theory/macnair/Revolutionary Strategy - Macnair.pdf
