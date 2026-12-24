@@ -13,7 +13,7 @@ folder = sys.argv[1].strip('/'); apply = '--apply' in sys.argv
 P = os.path.expanduser(f'~/Proton Drive/books/{folder}/'); D = os.path.expanduser(f'~/Dropbox/books/{folder}/')
 plan = os.path.join(os.path.dirname(__file__), 'book_clean_plan.tsv')
 old = {N(l.split('\t')[0]) for l in open(plan, encoding='utf-8') if not l.startswith('#')}
-out = subprocess.run(['rsync', '-ani', '--delete', '--exclude', '.DS_Store', P, D], capture_output=True, text=True).stdout.splitlines()
+out = subprocess.run(['rsync', '-ani', '--omit-dir-times', '--delete', '--exclude', '.DS_Store', P, D], capture_output=True, text=True).stdout.splitlines()
 problems = []
 for l in out:
     if l.startswith('*deleting'):
@@ -28,6 +28,6 @@ print(f'{folder}: {len(out)} changes')
 if problems:
     print('\n'.join(problems)); sys.exit(1)
 if apply:
-    subprocess.run(['rsync', '-a', '--delete', '--exclude', '.DS_Store', P, D], check=True)
-    left = subprocess.run(['rsync', '-ani', '--delete', '--exclude', '.DS_Store', P, D], capture_output=True, text=True).stdout.strip()
+    subprocess.run(['rsync', '-a', '--omit-dir-times', '--delete', '--exclude', '.DS_Store', P, D], check=True)
+    left = subprocess.run(['rsync', '-ani', '--omit-dir-times', '--delete', '--exclude', '.DS_Store', P, D], capture_output=True, text=True).stdout.strip()
     print('mirrored;', 'in sync' if not left else 'DIFFERENCES REMAIN')

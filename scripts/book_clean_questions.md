@@ -32,10 +32,11 @@ Running log while cleaning the library unattended (started 2026-12-24). Each ite
 
 ## Progress
 - russian, philosophy, fiction (bar Spin), texts (bar Essential Rosa Luxemburg: OCR done, TOC pending): clean, mirrored to Dropbox.
-- Next: theory → history → economics → maths. TOCs for these are built by `scripts/auto_toc.py` (printed contents
-  page parsed, entries verified against the target pages); books it can't do confidently are listed below.
+- theory, history, economics, maths: names/metadata done throughout; OCR'd every scan; labels and TOCs where they
+  could be derived reliably. **Auto-built TOCs** (`scripts/auto_toc.py`: printed contents page parsed, every kept entry
+  verified on its target page) are listed in `scripts/auto_toc_applied.txt` — worth spot-checking; a few have run-together
+  entries (e.g. Kechris, *Classical Descriptive Set Theory*). Each can be replaced by a proper /book-toc run.
 
-## Books still needing a TOC (auto_toc couldn't do them confidently)
 
 
 - **history/middle east/Hamas - Terrorism, Governance… (Jefferis).pdf** has a corrupt data stream: OCR fails. Fresh copy?
@@ -49,9 +50,12 @@ Running log while cleaning the library unattended (started 2026-12-24). Each ite
 
 ## Not clean yet, by folder (each line says what fails)
 
-Most need a TOC that auto_toc could not build confidently (no parsable contents page, or entries that do not verify);
-"labels" = no consistent printed page numbers found. Run /book-toc on these, or exempt them.
+Mostly a TOC that auto_toc could not build confidently, or "labels" = no consistent printed page numbers.
+These are not on the Boox. Run /book-toc on them, or tell me to exempt them.
 
+
+### fiction (209 clean, 1 not clean yet)
+- sci fi/other/Spin (Wilson).epub: unreadable (FileDataError)
 
 ### theory (110 clean, 26 not clean yet)
 - class/The Professional-Managerial Class - Ehrenreich.pdf: toc; labels
@@ -189,3 +193,121 @@ Most need a TOC that auto_toc could not build confidently (no parsable contents 
 - other/Occupy the Economy - Wolff.pdf: labels
 - other/Petrodollar Recycling and International Markets - Spiro.pdf: labels (54% match the printed numbers)
 - theory/Macroeconomics - Mitchell, Wray.pdf: labels
+
+### maths (191 clean, 116 not clean yet)
+- algebra/algebraic geometry/Algebraic Geometry - Harris.pdf: toc
+- algebra/algebraic geometry/Algebraic Geometry - Hartstone.pdf: toc
+- algebra/algebraic geometry/Elementary Algebraic Geometry - Kendig.pdf: toc
+- algebra/algebraic geometry/Using Algebraic Geometry - Cox, Little, OShea.pdf: toc
+- algebra/fields/Cyclotomic Fields - Lang.pdf: toc
+- algebra/fields/Cyclotomic Fields I and II - Lang.pdf: toc
+- algebra/fields/Field Theory - Roman.pdf: toc
+- algebra/fields/Field and Galois Theory - Morandi.pdf: toc
+- algebra/fields/Galois Theory - Escofier.pdf: toc
+- algebra/fields/Introduction to Cyclotomic Fields - Washington.pdf: toc
+- algebra/groups/A Course in the Theory of Groups - Robinson.pdf: toc
+- algebra/groups/Basic Theory of Algebraic Groups and Lie Algebras - Hochschild.pdf: toc
+- algebra/groups/Cohomology of Groups - Brown.pdf: toc
+- algebra/groups/Combinatorics of Coxeter Groups - Bjorner.pdf: toc
+- algebra/groups/Finite Reflection Groups - Grove.pdf: toc
+- algebra/groups/Permutation Groups - Dixon.pdf: toc
+- algebra/groups/Representations of Compact Lie Groups - Bröcker.pdf: toc
+- algebra/groups/The Finite Simple Groups - Wilson.pdf: toc
+- algebra/groups/The Geometry of Discrete Groups - Beardon.pdf: toc
+- algebra/groups/The Symmetric Group - Sagan.pdf: toc
+- algebra/groups/Topological Methods in Group Theory - Geoghegan.pdf: labels (61% match the printed numbers)
+- algebra/other/Algebra - Adkins.pdf: toc
+- algebra/other/Algebraic Functions and Projective Curves - Goldschmidt.pdf: toc
+- algebra/other/Algebraic Theories - Manes.pdf: toc
+- algebra/other/An Algebraic Introduction to Mathematical Logic - Barnes.pdf: toc
+- algebra/other/An Invitation to C_-Algebras - Arveson.pdf: toc
+- algebra/other/Applications of Lie Groups to Differential Equations - Olver.pdf: toc
+- algebra/other/Associative Algebras - Pierce.pdf: toc
+- algebra/other/Banach Algebra Techniques in Operator Theory - Douglas.pdf: toc
+- algebra/other/Banach Algebras and Several Complex Variables - Wermer.pdf: toc
+- algebra/other/Foundations of Differentiable Manifolds and Lie Groups - Warner.pdf: toc
+- algebra/other/Homology Theory - Vick.pdf: toc
+- algebra/other/Introduction to Affine Group Schemes - Waterhouse.pdf: toc
+- algebra/other/Introduction to Algebraic and Abelian Functions - Lang.pdf: toc
+- algebra/other/Linear Algebra - Greub.pdf: toc
+- algebra/other/One-Parameter Semigroups for Linear Evolution Equations - Engel.pdf: toc
+- algebra/other/SL2 - R.pdf: toc
+- algebra/other/Several Complex Variables and Banach Algebras - Alexander.pdf: toc
+- algebra/other/Singular Homology Theory - Massey.pdf: toc
+- algebra/rings/A First Course in Noncommutative Rings - Lam.pdf: toc
+- finance/The Complete Guide to Option Pricing Formulas - Haug.pdf: labels
+- function/A Course in Functional Analysis - Conway.pdf: toc
+- function/Bounded Analytic Functions - Garnett.pdf: toc
+- function/Foundations of Hyperbolic Manifolds - Ratcliffe.pdf: toc
+- function/Fourier Analysis and Its Applications - Axler, Gehring, Ribet.pdf: toc
+- function/Fourier Series - Edwards.pdf: toc
+- function/Functions of One Complex Variable - Conway.pdf: toc
+- function/Functions of One Complex Variable I - Conway.pdf: toc
+- function/Holomorphic Functions and Integral Representations in Several Complex Variables - Range.pdf: toc
+- function/Introduction to Smooth Manifolds - Lee.pdf: toc
+- function/Theory of Complex Functions - Remmert.pdf: toc
+- function/Weakly Differentiable Functions - Ziemer.pdf: toc
+- geometry/A Course in Differential Geometry - Klingenberg.pdf: toc
+- geometry/Metric Structures in Differential Geometry - Walschap.pdf: toc
+- geometry/Tensor Geometry - Dodson.pdf: toc
+- graph/Combinatorics with Emphasis on the Theory of Graphs - Graver.pdf: toc
+- mechanics/Classical Mechanics - Goldstein.pdf: labels
+- mechanics/The Resonance Overlap Criterion (1980) - Wisdom.pdf: text (no OCR layer)
+- number/A Classical Introduction to Modern Number Theory - Ireland.pdf: toc
+- number/A Course in Computational Algebraic Number Theory - Cohen.pdf: toc
+- number/A Course in Number Theory and Cryptography - Koblitz.pdf: toc
+- number/Advanced Topics in the Arithmetic of Elliptic Curves - Silverman.pdf: toc
+- number/Algebraic Number Theory - Lang.pdf: toc
+- number/Elementary Methods in Number Theory - Nathanson.pdf: toc
+- number/Elliptic Curves - Husemoller.pdf: toc
+- number/Modular Functions and Dirichlet Series in Number Theory - Apostol.pdf: toc
+- number/Multiplicative Number Theory - Davenport.pdf: toc
+- number/Number Theory II - Cohen.pdf: toc
+- number/Numbers - Ebbinghaus, Hermes, Hirzebruch.pdf: toc
+- number/Problems in Analytic Number Theory - Murty.pdf: labels (78% match the printed numbers)
+- number/p-adic Numbers, p-adic Analysis, and Zeta-Functions - Koblitz.pdf: toc
+- other/A Course in Arithmetic - Serre.pdf: toc
+- other/A Course in Simple-Homotopy Theory - Cohen.pdf: toc
+- other/A Course in p-adic Analysis - Robert.pdf: toc
+- other/Advanced Mathematical Analysis - Beals.pdf: toc
+- other/An Introduction to Banach Space Theory - Megginson.pdf: toc
+- other/An Introduction to Convex Polytopes - Brøndsted.pdf: toc
+- other/An Introduction to Knot Theory - Lickorish.pdf: toc
+- other/Analysis Now - Pedersen.pdf: toc
+- other/Buildings - Abramenko.pdf: toc
+- other/Complex Analysis - Gilman, Kra, Rodriguez.pdf: toc
+- other/Complex Variables - Berenstein.pdf: toc
+- other/Convex Polytopes - Kaibel, Klee, Ziegler.pdf: toc; labels (1% match the printed numbers)
+- other/Cyclotomic Fields II - Lang.pdf: toc
+- other/Elements of Homotopy Theory - Emeritus.pdf: toc
+- other/Essentials of Integration Theory for Analysis - Stroock.pdf: toc
+- other/Introduction to Coding Theory - Lint.pdf: toc
+- other/Introduction to Cyclotomic Fields - Washington.pdf: toc
+- other/Introduction to Knot Theory - Crowell.pdf: toc
+- other/Lectures on Riemann Surfaces - Forster.pdf: toc
+- other/Matrix Analysis - Bhatia.pdf: toc
+- other/Moduli of Curves - Harris.pdf: toc
+- other/Polynomials and Polynomial Inequalities - Borwein.pdf: toc
+- other/Riemann Surfaces - Farkas.pdf: toc
+- other/Sequences and Series in Banach Spaces - Diestel.pdf: toc
+- other/Several Complex Variables - Grauert.pdf: toc
+- other/Stable Mappings and Their Singularities - Golubitsky.pdf: toc
+- other/The Arithmetic of Dynamical Systems - Silverman.pdf: toc
+- other/The Mathematics of Poker - SkyInTheSea.pdf: toc
+- other/Theory of Bergman Spaces - Hedenmalm, Korenblum, Zhu.pdf: toc
+- physics/The Feynman Lectures on Physics 1 - Feynman.pdf: toc; labels
+- physics/The Feynman Lectures on Physics 2 - Feynman.pdf: toc; labels
+- physics/The Feynman Lectures on Physics 3 - Feynman.pdf: toc; labels
+- probability/Brownian Motion and Stochastic Calculus - Karatzas.pdf: toc
+- probability/Integration and Probability - Malliavin.pdf: toc
+- probability/Measure Theory - Halmos.pdf: toc
+- probability/Measure and Category - Oxtoby.pdf: toc
+- probability/Principles of Random Walk - Spitzer.pdf: toc
+- probability/Random Processes - Rosenblatt.pdf: toc
+- puzzles/Canterbury Puzzles - Dudeney.pdf: toc; labels
+- sets and logic/Categories for the Working Mathematician - Lane.pdf: toc
+- sets and logic/Introduction to Coding Theory - Lint.pdf: toc
+- sets and logic/Mathematical Logic - Monk.pdf: toc
+- topology/Algebraic Topology - Fulton.pdf: toc
+- topology/Classical Topology and Combinatorial Group Theory - Stillwell.pdf: toc
+- topology/Linear Topological Spaces - Kelley, Namioka, Jr..pdf: toc

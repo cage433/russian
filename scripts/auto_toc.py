@@ -111,6 +111,10 @@ def junk(title):
         return True
     if re.match(r'^\d+\s+[IVX]+\.', t) or re.match(r'^[a-z]\.\s', t):     # "66 V. Class", "n. Class" (OCR)
         return True
+    if re.search(r'(\.\s?){3,}|…', t):                                    # dot leaders left in: merged lines
+        return True
+    if re.search(r'\S\s+(§\s?\w+\.|\d+\.\s+[A-Z]|CHAPTER\s+[IVXLC\d]+|SECTION\s+\d+)', t[3:]):   # two entries run together
+        return True
     return False
 
 
@@ -179,6 +183,8 @@ def build(doc):
         in_front = False
         lvl = 1 if (not has_parts or PART.match(t) or re.match(r'^(notes|bibliography|references|index|'
                                                                r'glossary|appendix|afterword|epilogue)', t, re.I)) else 2
+        if re.match(r'^(\d+[.\s]\d+(\.\d+)*\.?\s|§\s?\d+|[A-Z]\.\d+\s)', t) and toc[-1][1] != 'Contents':
+            lvl = min(3, max(e[0] for e in toc[-1:]) + (0 if re.match(r'^(\d+[.\s]\d+|§)', toc[-1][1]) else 1))
         if lvl == 2 and toc[-1][0] == 2 and toc[-1][1] == 'Contents':
             lvl = 1
         toc.append([lvl, t, idx + 1])
@@ -190,6 +196,9 @@ def build(doc):
         if e[0] == 2 and not seen_l1 and fixed and fixed[-1][1] not in ('Front Matter',) and not any(f[1] == 'Front Matter' for f in fixed[-3:]):
             e = [1] + e[1:]
         fixed.append(e)
+    prev = 0                                         # a level may rise by at most one step
+    for e in fixed:
+        e[0] = max(1, min(e[0], prev + 1)); prev = e[0]
     return fixed, f'{ok}/{nmapped} verified'
 
 

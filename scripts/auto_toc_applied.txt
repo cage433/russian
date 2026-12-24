@@ -1,0 +1,167 @@
+history/germany/The German Revolution 1917-1923 - Broue.pdf
+history/horne/Negro Comrades of the Crown - Horne.pdf
+history/horne/The End of Empires - Horne.pdf
+history/horne/The Final Victim of the Blacklist - John Howard Lawson, Dean of the Hollywood Ten.pdf
+history/horne/The White Pacific - Horne.pdf
+history/korea/This Monstrous War - Burchett.pdf
+history/middle east/Hamas - A Beginner's Guide - Hroub.pdf
+history/parenti/Inventing Reality - Parenti.pdf
+history/uk/anglo-saxon/The World of Bede - Blair.pdf
+history/uk/peasants revolt/Reformation and Authority - the Meaning of the Peasants Revolt - Sessions.pdf
+history/uk/peasants revolt/The Peasants Revolt of 1381 - Dobson.pdf
+history/ussr/furr/The Moscow Trials as Evidence - Furr.pdf
+history/ussr/other/The Soviet Union since Stalin - Cohen.pdf
+history/ussr/other/War, Peace and Revolution - Kirby.pdf
+history/ussr/revolution/The Bolsheviks Come to Power - Rabinowitch.pdf
+history/ussr/revolution/The Bolsheviks in Power - Rabinowitch.pdf
+maths/algebra/algebraic geometry/Combinatorial Convexity and Algebraic Geometry - Ewald.pdf
+maths/algebra/fields/Cyclotomic Fields I and II - Lang.pdf
+maths/algebra/fields/Local Fields - Serre.pdf
+maths/algebra/groups/Algebraic Groups and Class Fields - Serre.pdf
+maths/algebra/groups/An Introduction to the Theory of Groups - Rotman.pdf
+maths/algebra/groups/Braid Groups - Kassel.pdf
+maths/algebra/groups/Compact Lie Groups - Sepanski.pdf
+maths/algebra/groups/Groups and Representations - Alperin.pdf
+maths/algebra/groups/Lie Groups - Bump.pdf
+maths/algebra/groups/Lie Groups, Lie Algebras, and Representations - Hall.pdf
+maths/algebra/groups/Lie Groups, Lie Algebras, and Their Representations - Varadarajan.pdf
+maths/algebra/groups/Linear Algebraic Groups - Borel.pdf
+maths/algebra/groups/Linear Representations of Finite Groups - Serre.pdf
+maths/algebra/groups/Quantum Groups - Kassel.pdf
+maths/algebra/groups/Representation Theory - Fulton.pdf
+maths/algebra/groups/Symmetry Representations and Invariants - Goodman.pdf
+maths/algebra/groups/Topological Methods in Group Theory - Geoghegan.pdf
+maths/algebra/other/A Course in Homological Algebra - Hilton.pdf
+maths/algebra/other/Abstract Algebra - Grillet.pdf
+maths/algebra/other/Advanced Linear Algebra - Roman.pdf
+maths/algebra/other/Algebra - Hungerford.pdf
+maths/algebra/other/Algebra - Lang.pdf
+maths/algebra/other/Algebraic Function Fields and Codes - Stichtenoth.pdf
+maths/algebra/other/Algebraic K-Theory and Its Applications - Rosenberg.pdf
+maths/algebra/other/Algebraic Theories - Manes.pdf
+maths/algebra/other/Basic Homological Algebra - Osborne.pdf
+maths/algebra/other/Differential Forms in Algebraic Topology - Bott.pdf
+maths/algebra/other/Harmonic Analysis on Semigroups - Berg, Christensen, Ressel.pdf
+maths/algebra/other/Introduction to Algebraic and Abelian Functions - Lang.pdf
+maths/algebra/other/Introduction to Lie Algebras and Representation Theory - Humphreys.pdf
+maths/algebra/other/Lectures in Abstract Algebra I - Jacobson.pdf
+maths/algebra/other/Lectures in Abstract Algebra II - Jacobson.pdf
+maths/algebra/other/Lectures in Abstract Algebra III - Jacobson.pdf
+maths/algebra/other/Monomial Ideals - Herzog.pdf
+maths/algebra/other/Noncommutative Algebra - Farb.pdf
+maths/algebra/other/Singular Homology Theory - Massey.pdf
+maths/algebra/rings/A Course in Commutative Algebra - Kemper.pdf
+maths/algebra/rings/A Course in Commutative Banach Algebras - Kaniuth.pdf
+maths/algebra/rings/A First Course in Noncommutative Rings - Lam.pdf
+maths/algebra/rings/Combinatorial Commutative Algebra - Miller, Sturmfels.pdf
+maths/algebra/rings/Commutative Algebra - Eisenbud.pdf
+maths/algebra/rings/Commutative Algebra - Zariski.pdf
+maths/algebra/rings/Gröbner Bases - Becker.pdf
+maths/algebra/rings/Lectures on Modules and Rings - Lam.pdf
+maths/algebra/rings/Rings and Categories of Modules - Anderson.pdf
+maths/applied/Analysis for Applied Mathematics - Cheney.pdf
+maths/applied/Numerical Analysis - Kress.pdf
+maths/applied/Ordinary Differential Equations - Walter.pdf
+maths/applied/Partial Differential Equations - Jost.pdf
+maths/function/A Hilbert Space Problem Book - Halmos.pdf
+maths/function/An Introduction to Analysis - Brown.pdf
+maths/function/Classical Fourier Analysis - Grafakos.pdf
+maths/function/Classical Topics in Complex Function Theory - Remmert.pdf
+maths/function/Differential Analysis on Complex Manifolds - Jr..pdf
+maths/function/Differential and Riemannian Manifolds - Lang.pdf
+maths/function/Differential Geometry_ Manifolds, Curves, and Surfaces - Berger.pdf
+maths/function/Elementary Functional Analysis - MacCluer.pdf
+maths/function/Elements of Functional Analysis - Hirsch.pdf
+maths/function/From Holomorphic Functions to Complex Manifolds - Fritzsche.pdf
+maths/function/Functions of One Complex Variable - Conway.pdf
+maths/function/Functions of One Complex Variable I - Conway.pdf
+maths/function/Functions of One Complex Variable II - Conway.pdf
+maths/function/Geometric Functional Analysis and its Applications - Holmes.pdf
+maths/function/Harmonic Function Theory - Axler, Bourdon, Ramey.pdf
+maths/function/Introduction to Topological Manifolds - Lee.pdf
+maths/function/Linear Operators in Hilbert Spaces - Weidmann.pdf
+maths/function/Modern Fourier Analysis - Grafakos.pdf
+maths/function/Real and Functional Analysis - Lang.pdf
+maths/function/Riemannian Manifolds - Lee.pdf
+maths/function/Smooth Manifolds and Observables - Nestruev.pdf
+maths/function/Spaces of Holomorphic Functions in the Unit Ball - Zhu.pdf
+maths/function/The Arithmetic of Hyperbolic 3-Manifolds - Maclachlan.pdf
+maths/function/Univalent Functions and Teichmüller Spaces - Lehto.pdf
+maths/geometry/An Introduction to Riemann-Finsler Geometry - Bao, Chern, Shen.pdf
+maths/geometry/Fundamentals of Differential Geometry - Lang.pdf
+maths/geometry/Lectures on Discrete Geometry - Matoušek.pdf
+maths/geometry/Linear Geometry - Gruenberg.pdf
+maths/geometry/Metric Structures in Differential Geometry - Walschap.pdf
+maths/geometry/Modern Geometry— Methods and Applications - Dubrovin, Novikov, Fomenko.pdf
+maths/geometry/Riemannian Geometry - Petersen.pdf
+maths/geometry/The Geometry of Schemes - Eisenbud.pdf
+maths/graph/Algebraic Graph Theory - Godsil.pdf
+maths/graph/Graph Theory - Bondy.pdf
+maths/graph/Modern Graph Theory - Bollobás.pdf
+maths/mechanics/Mathematical Methods of Classical Mechanics - Arnold.pdf
+maths/mechanics/Structure and Interpretation of Classical Mechanics - Sussman, Wisdom.pdf
+maths/number/Additive Number Theory - Nathanson.pdf
+maths/number/Advanced Topics in Computational Number Theory - Cohen.pdf
+maths/number/Algebraic Number Theory - Lang.pdf
+maths/number/An Introduction to Number Theory - Everest.pdf
+maths/number/Analytic Number Theory - Newman.pdf
+maths/number/Diophantine Geometry - Hindry.pdf
+maths/number/Elliptic Functions - Lang.pdf
+maths/number/Fourier Analysis on Number Fields - Ramakrishnan.pdf
+maths/number/Introduction to Elliptic Curves and Modular Forms - Koblitz.pdf
+maths/number/Lectures on the Theory of Algebraic Numbers - Hecke.pdf
+maths/number/Number Theory I - Cohen.pdf
+maths/number/Number Theory in Function Fields - Rosen.pdf
+maths/number/Numbers - Ebbinghaus, Hermes, Hirzebruch.pdf
+maths/number/Problems in Algebraic Number Theory - Murty, Esmonde.pdf
+maths/number/Problems in Analytic Number Theory - Murty.pdf
+maths/number/The Arithmetic of Elliptic Curves - Silverman.pdf
+maths/other/A Course in Enumeration - Aigner.pdf
+maths/other/A Course in Mathematical Logic for Mathematicians - Manin.pdf
+maths/other/A Course in Simple-Homotopy Theory - Cohen.pdf
+maths/other/A First Course in Modular Forms - Diamond.pdf
+maths/other/A Short Course on Spectral Theory - Arveson.pdf
+maths/other/Advanced Mathematical Analysis - Beals.pdf
+maths/other/An Introduction to Analysis - Brown.pdf
+maths/other/An Introduction to Knot Theory - Lickorish.pdf
+maths/other/An Introduction to Operators on the Hardy - Hibert_Space, Martinez, Avendano.pdf
+maths/other/Complex Analysis - Gilman, Kra, Rodriguez.pdf
+maths/other/Deformation Theory - Hartshorne.pdf
+maths/other/Denumerable Markov Chains - Kemeny, Snell, Knapp.pdf
+maths/other/Differential Analysis on Complex Manifolds - Wells.pdf
+maths/other/Distributions and Operators - Grubb.pdf
+maths/other/Ergodic Theory - Einsiedler.pdf
+maths/other/Fibre Bundles - Husemoller.pdf
+maths/other/Foundations of Hyperbolic Manifolds - Ratcliffe.pdf
+maths/other/Foundations of Optimization - Guler.pdf
+maths/other/Foundations of Real and Abstract Analysis - Bridges.pdf
+maths/other/General Relativity for Mathematicians - Sachs.pdf
+maths/other/Introduction to Operator Theory I - Brown.pdf
+maths/other/Lectures on the Hyperreals - Goldblatt.pdf
+maths/other/Matrices - Serre.pdf
+maths/other/Model Theory - Marker.pdf
+maths/other/Nonsmooth Analysis and Control Theory - Clarke, Ledyaev, Stern.pdf
+maths/other/Optima and Equilibria - Aubin.pdf
+maths/other/Rational Homotopy Theory - Félix, Halperin, Thomas.pdf
+maths/other/Sheaf Theory - Bredon.pdf
+maths/other/Topics in Banach Space Theory - Albiac.pdf
+maths/probability/An Introduction to Markov Processes - Stroock.pdf
+maths/probability/Analysis and Probability Wavelets Signals Fractals - Jorgensen.pdf
+maths/probability/Measure and Integral - Kelley.pdf
+maths/probability/Principles of Random Walk - Spitzer.pdf
+maths/probability/Probability - Shiryayev.pdf
+maths/probability/Probability and Stochastics - Cinlar.pdf
+maths/probability/Probability Theory I - Loeve.pdf
+maths/sets and logic/A Course in Mathematical Logic - Manin.pdf
+maths/sets and logic/A Course on Borel Sets - Srivastava.pdf
+maths/sets and logic/Axiomatic Set Theory - Takeuti.pdf
+maths/sets and logic/Classical Descriptive Set Theory - Kechris.pdf
+maths/sets and logic/Computability - Bridges.pdf
+maths/sets and logic/Introduction to Axiomatic Set Theory - Takeuti.pdf
+maths/students guide/A Student's Guide to Waves - Fleisch, Kinnaman.pdf
+maths/topology/An Introduction to Algebraic Topology - Rotman.pdf
+maths/topology/Differential Topology - Hirsch.pdf
+maths/topology/Geometric Topology in Dimensions 2 and 3 - Moise.pdf
+maths/topology/Introduction to Topological Manifolds - Lee.pdf
+maths/topology/Topological Vector Spaces - Schaefer.pdf
+maths/topology/Topology and Geometry - Bredon.pdf
