@@ -62,6 +62,7 @@ def good_forms(e):
             continue
         if re.search(r'[A-Za-z]', unstress(form)):        # untagged romanisation
             continue
+        form = re.sub(r'\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]+$', '', form)          # него́ ² -> него́
         out.append((mono(form), tags))
     return out
 
@@ -91,10 +92,106 @@ def head_info(e):
     return canon, ''
 
 
+def _td(x, extra=''):
+    return f'<td{extra} style="padding:2px 6px">&nbsp;{x or "—"}&nbsp;</td>'
+
+
+def _th(x, extra=''):
+    return f'<td{extra} style="padding:2px 6px">&nbsp;<b>{x}</b>&nbsp;</td>'
+
+
+def _table(rows):
+    return '<table border="1" cellpadding="4" style="border-collapse:collapse">' + ''.join(rows) + '</table>'
+
+
+def personal_column(e, forms):
+    """Personal-pronoun entries (я, он, себя…) each carry the whole table, every
+    person, in a fixed order per case.  Return this pronoun's own (label, forms)
+    per case, or None.  Slots = runs of consecutive forms with the same tags
+    (его́ / него́ share one slot); the entry's slot is found in the nominative,
+    себя by its 'reflexive' tag (its nominative is '-', dropped)."""
+    pf = [(f, t) for f, t in forms if 'personal' in t]
+    if not pf:
+        return None
+    bycase = defaultdict(list)
+    for f, t in pf:
+        case = next((c for c, _ in CASES if c in t), None)
+        if not case:
+            continue
+        lst = bycase[case]
+        if lst and lst[-1][0] == t:
+            lst[-1][1].append(f)
+        else:
+            lst.append((t, [f]))
+    w = e['word']
+    GEN = {'masculine', 'neuter', 'feminine'}
+    sig = lambda t, case: frozenset(t - {case, 'personal', 'pronoun'})
+    if w == 'себя':
+        S, k = frozenset({'reflexive'}), 0
+    else:
+        nom = bycase.get('nominative', [])
+        i = next((i for i, (t, fs) in enumerate(nom) if any(unstress(x) == w for x in fs)), None)
+        if i is None:
+            return None
+        S = sig(nom[i][0], 'nominative')
+        k = sum(1 for t, _ in nom[:i] if sig(t, 'nominative') == S)   # я before мы
+    def matches(x):          # oblique его́ is tagged masculine+neuter: superset by gender only
+        return x == S or (S & GEN and x >= S and x - S <= GEN)
+    def pick_slot(lst, case):
+        cand = [fs for t, fs in lst if matches(sig(t, case))]
+        return cand[k] if k < len(cand) else None
+    col = []
+    for case, c in CASES:
+        fs = pick_slot(bycase.get(case, []), case)
+        if fs:
+            col.append((c, ', '.join(dict.fromkeys(fs))))
+    return col or None
+
+
+def adj_table(tab):
+    """m | n | f | pl by case, like Wiktionary's ru-decl-adj (N A G D I P order)."""
+    G = (('masculine', 'm'), ('neuter', 'n'), ('feminine', 'f'), ('plural', 'pl'))
+    rows = [ '<tr><td></td>' + ''.join(_th(lab) for _, lab in G) + '</tr>' ]
+    def cells(case, avoid=()):
+        return [pick(tab, {case, g}, avoid) for g, _ in G]
+    nom = cells('nominative', ('accusative',))
+    rows.append('<tr>' + _th('N') + ''.join(_td(x) for x in nom) + '</tr>')
+    anim = [pick(tab, {'accusative', 'animate', 'masculine'}), pick(tab, {'accusative', 'neuter'}),
+            pick(tab, {'accusative', 'feminine'}), pick(tab, {'accusative', 'animate', 'plural'})]
+    inan = [pick(tab, {'accusative', 'inanimate', 'masculine'}), pick(tab, {'accusative', 'inanimate', 'plural'})]
+    if any(inan):
+        rows.append('<tr>' + _th('A anim') + _td(anim[0]) + _td(anim[1], ' rowspan="2"')
+                    + _td(anim[2], ' rowspan="2"') + _td(anim[3]) + '</tr>')
+        rows.append('<tr>' + _th('A inan') + _td(inan[0]) + _td(inan[1]) + '</tr>')
+    else:
+        rows.append('<tr>' + _th('A') + ''.join(_td(x) for x in cells('accusative')) + '</tr>')
+    for case, c in CASES[2:]:
+        rows.append('<tr>' + _th(c) + ''.join(_td(x) for x in cells(case)) + '</tr>')
+    short = [pick(tab, {'short-form', g}) for g, _ in G]
+    if any(short):
+        rows.append('<tr>' + _th('short') + ''.join(_td(x) for x in short) + '</tr>')
+    out = _table(rows)
+    extra = []
+    for tag in ('comparative', 'superlative'):
+        w = pick(tab, {tag})
+        if w:
+            extra.append(f'<b>{tag}</b> {w}')
+    return out + ('<br>' + '<br>'.join(extra) if extra else '')
+
+
 def forms_html(e, forms):
     pos, lines = e['pos'], []
     tab = [(f, t) for f, t in forms if 'canonical' not in t]
-    if pos in ('noun', 'name') and any('instrumental' in t for _, t in tab):
+    col = personal_column(e, tab)
+    if col:
+        return _table('<tr>' + _th(c) + _td(x) + '</tr>' for c, x in col)
+    adj_like = pos not in ('noun', 'name', 'verb') and any(
+        {'feminine', case} <= t for _, t in tab for case in ('nominative', 'genitive'))
+    if adj_like:
+        return adj_table(tab)
+    if pos != 'verb' and any('instrumental' in t for _, t in tab):
+        if not any(t & {'singular', 'plural'} for _, t in tab):     # кто, сорок: no number tags
+            tab = [(f, t | {'singular'}) for f, t in tab]
         rows = []
         for case, c in CASES:
             sg = pick(tab, {case, 'singular'}, ('vocative',))
@@ -104,6 +201,8 @@ def forms_html(e, forms):
         if rows:
             has_sg = any(r[1] for r in rows); has_pl = any(r[2] for r in rows)
             pad = lambda x: f'<td style="padding:2px 6px">&nbsp;{x}&nbsp;</td>'   # Boox ignores cellpadding
+            if pos not in ('noun', 'name') and not has_pl:     # кто, сорок: no sg/pl header
+                return _table('<tr>' + _th(c) + _td(sg) + '</tr>' for c, sg, _ in rows)
             head = '<tr><td></td>' + (pad('<b>sg</b>') if has_sg else '') + (pad('<b>pl</b>') if has_pl else '') + '</tr>'
             body = ''.join('<tr>' + pad(f'<b>{c}</b>') + (pad(sg) if has_sg else '')
                            + (pad(pl) if has_pl else '') + '</tr>' for c, sg, pl in rows)
@@ -146,18 +245,6 @@ def forms_html(e, forms):
                 cells.append(td(pl, ' rowspan="3"'))
             rows.append(tr(*cells))
         return f'<table border="1" cellpadding="4" style="border-collapse:collapse">{"".join(rows)}</table>'
-    elif pos == 'adj':
-        nom = [pick(tab, {g, 'nominative'}, ('accusative',)) for g in ('masculine', 'feminine', 'neuter')]
-        nom.append(pick(tab, {'nominative', 'plural'}, ('accusative',)))
-        if any(nom):
-            lines.append('<b>nom</b> ' + ', '.join(c for c in nom if c))
-        short = [pick(tab, {'short-form', g}) for g in ('masculine', 'feminine', 'neuter')]
-        short.append(pick(tab, {'short-form', 'plural'}))
-        if any(short):
-            lines.append('<b>short</b> ' + ', '.join(c for c in short if c))
-        comp = pick(tab, {'comparative'})
-        if comp:
-            lines.append(f'<b>comp</b> {comp}')
     return '<br>'.join(lines)
 
 
@@ -254,7 +341,14 @@ def main():
             if not art:
                 continue
             articles[w].append(art)
-            for form, tags in good_forms(e):
+            gf = good_forms(e)
+            col = personal_column(e, gf)
+            if col:                        # not the other persons' forms
+                for _, x in col:
+                    for form in x.split(', '):
+                        aliases[form].add(w)
+                continue
+            for form, tags in gf:
                 if tags & INFL and ' ' not in form:
                     aliases[form].add(w)
 
