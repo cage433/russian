@@ -3,7 +3,7 @@
 structure:  <source>/<sub>/…  ->  <dest>/<sub>/…  (default /sdcard/Books).
 
 Only *cleaned* books are synced (Alex, 2026-12-24): a .pdf / .epub that is not
-under an `Originals/` folder and has an embedded TOC (i.e. has been through the
+under an `Originals/` folder, not named `…-original.pdf`, and has an embedded TOC (i.e. has been through the
 /book-toc process). Everything else (audio, originals, TOC-less PDFs) is
 reported and skipped.
 
@@ -19,6 +19,7 @@ Needs USB debug mode on the Boox (Settings: a direct "USB debug mode" toggle).
 import argparse, os, shlex, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__)); import anki_utils as a; a.use_venv()
 import fitz
+fitz.TOOLS.mupdf_display_errors(False)          # EPUB font warnings, harmless
 
 BOOK_EXT = ('.pdf', '.epub')
 
@@ -45,6 +46,8 @@ def local_set(src_root, sub):
                 continue
             p = os.path.join(root, f)
             rel = os.path.relpath(p, src_root)
+            if os.path.splitext(f)[0].lower().endswith('-original'):
+                continue                       # 'Mao Works 1-original.pdf': an original, like Originals/
             if not f.lower().endswith(BOOK_EXT):
                 skipped.append((rel, 'not a book file'))
             elif not has_toc(p):
