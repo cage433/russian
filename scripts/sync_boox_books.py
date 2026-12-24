@@ -69,6 +69,25 @@ def text_fraction(doc):
     return sum(len(doc[i].get_text().strip()) > 50 for i in idx) / len(idx)
 
 
+def label_agreement(doc):
+    """Fraction of pages whose label equals a number printed at the page's top or
+    bottom edge, over pages where such a number exists; None if too few."""
+    seen = agree = 0
+    for i in range(len(doc)):
+        pg = doc[i]; h = pg.rect.height
+        edge = ' '.join(b[4] for b in pg.get_text('blocks') if b[4].strip() and (b[1] < 0.12 * h or b[3] > 0.88 * h))
+        nums = {t for t in re.findall(r'(?<![\d.,])(\d{1,4})(?![\d.,])', edge) if abs(int(t) - i) < 80}
+        if not nums:
+            continue
+        seen += 1
+        # OCR spaces digits out ("1 8 5") or glues them to the running head
+        # ("32|ГЛАВА 1" -> "З21ГЛАВА1"), so look for the label in the squashed edge too
+        lab = pg.get_label()
+        squashed = re.sub(r'\s', '', edge).replace('З', '3').replace('О', '0').replace('s', '5')
+        agree += lab in nums or (lab.isdigit() and lab in squashed)
+    return agree / seen if seen >= 10 else None
+
+
 def check(path, rel, exempt=()):
     """List of failed criteria, e.g. ['meta: no author', 'labels']."""
     fails = []
@@ -84,8 +103,13 @@ def check(path, rel, exempt=()):
         if path.lower().endswith('.pdf'):
             if 'text' not in exempt and text_fraction(doc) < 0.5:
                 fails.append('text (no OCR layer)')
-            if 'labels' not in exempt and not doc.get_page_labels():
-                fails.append('labels')
+            if 'labels' not in exempt:
+                if not doc.get_page_labels():
+                    fails.append('labels')
+                elif 'labels-check' not in exempt:      # labels verified by eye, detection fooled
+                    ag = label_agreement(doc)
+                    if ag is not None and ag < 0.8:
+                        fails.append(f'labels ({ag:.0%} match the printed numbers)')
     if 'name' not in exempt and ' - ' not in os.path.splitext(os.path.basename(rel))[0]:
         fails.append('name (not "Title - Author")')
     return fails

@@ -8,3 +8,5 @@ russian/grammar/Modern Russian Grammar - Dunn, Khairov.pdf	labels	# ebook conver
 philosophy/hegel/Studies in Hegelian Cosmology - McTaggart.pdf	labels	# Batoche reflowed edition: no print pagination
 philosophy/hegel/Hegel - Phenomenology and System - Harris.pdf	labels	# two-page-spread scan: one PDF page = two printed pages
 russian/courses/В пути - Kagan, Miller, Kudyma.pdf	labels	# ~2 PDF pages per printed page
+russian/Roots of the Russian Language - Patrick.pdf	labels-check	# labels verified by eye (p.24 = idx 30); OCR layout hides the printed numbers from detection
+philosophy/kant/Immanuel Kant - Goldmann.pdf	labels-check	# labels verified by eye (51, 151); single-digit footnote numbers fool the agreement check
