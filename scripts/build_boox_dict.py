@@ -110,26 +110,36 @@ def forms_html(e, forms):
             return f'<table border="1" cellpadding="4" style="border-collapse:collapse">{head}{body}</table>'
     elif pos == 'verb':
         fin = [(f, t) for f, t in tab if not f.startswith(('бу́д', 'буд'))]
-        for tense, lab in (('present', 'pres'), ('future', 'fut')):
+        pad = lambda x: f'<td style="padding:2px 6px">&nbsp;{x}&nbsp;</td>'
+        sect = lambda x: f'<tr><td colspan="2" style="padding:2px 6px">&nbsp;<b><i>{x}</i></b>&nbsp;</td></tr>'
+        rows = []
+        for tense, lab in (('present', 'present'), ('future', 'future')):
             cells = [pick(fin, {p, n, tense}) for p, n in PERSONS]
             if any(cells):
-                lines.append(f'<b>{lab}</b> ' + ', '.join(c for c in cells if c))
-        past = [pick(fin, {g, 'past', 'singular'}) for g in ('masculine', 'feminine', 'neuter')]
-        past.append(pick(fin, {'past', 'plural'}))
-        if any(past):
-            lines.append('<b>past</b> ' + ', '.join(c for c in dict.fromkeys(past) if c))
-        imp = [pick(fin, {'imperative', 'singular'}), pick(fin, {'imperative', 'plural'})]
-        if any(imp):
-            lines.append('<b>imper</b> ' + ', '.join(c for c in imp if c))
+                rows.append(sect(lab))
+                rows += ['<tr>' + pad(f'<b>{who}</b>') + pad(c) + '</tr>'
+                         for who, c in zip(('я', 'ты', 'он', 'мы', 'вы', 'они'), cells) if c]
+        past = [(g[0], pick(fin, {g, 'past', 'singular'})) for g in ('masculine', 'feminine', 'neuter')]
+        past.append(('pl', pick(fin, {'past', 'plural'})))
+        if any(c for _, c in past):
+            rows.append(sect('past'))
+            rows += ['<tr>' + pad(f'<b>{lab}</b>') + pad(c) + '</tr>' for lab, c in past if c]
+        imp = [('sg', pick(fin, {'imperative', 'singular'})), ('pl', pick(fin, {'imperative', 'plural'}))]
+        if any(c for _, c in imp):
+            rows.append(sect('imperative'))
+            rows += ['<tr>' + pad(f'<b>{lab}</b>') + pad(c) + '</tr>' for lab, c in imp if c]
         parts = []
         for need, lab in (({'active', 'present'}, 'act pres'), ({'active', 'past'}, 'act past'),
                           ({'passive', 'present'}, 'pass pres'), ({'passive', 'past'}, 'pass past'),
                           ({'adverbial', 'present'}, 'adv pres'), ({'adverbial', 'past'}, 'adv past')):
             w = pick(fin, need | {'participle'})
             if w:
-                parts.append(f'{lab} {w}')
+                parts.append('<tr>' + pad(f'<b>{lab}</b>') + pad(w) + '</tr>')
         if parts:
-            lines.append('<b>part</b> ' + ' · '.join(parts))
+            rows.append(sect('participles'))
+            rows += parts
+        if rows:
+            return f'<table border="1" cellpadding="4" style="border-collapse:collapse">{"".join(rows)}</table>'
     elif pos == 'adj':
         nom = [pick(tab, {g, 'nominative'}, ('accusative',)) for g in ('masculine', 'feminine', 'neuter')]
         nom.append(pick(tab, {'nominative', 'plural'}, ('accusative',)))
