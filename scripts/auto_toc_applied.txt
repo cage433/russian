@@ -251,7 +251,7 @@ history/ali/The Idea of Communism - Ali.pdf
 history/capitalism/Civilization and Capitalism I - The Structure of Everyday Life - Braudel.pdf
 history/capitalism/Civilization and Capitalism III - The Perspective of the World - Braudel.pdf
 history/capitalism/The Brenner Debate - Agrarian Class Structure - Aston.pdf
-history/communism/Who Paid the Piper - Saunders.pdf
+history/communism/The Cultural Cold War - Saunders.pdf
 history/france/A Short History of the French Revolution 1789-1799 - Soboul.pdf
 history/france/French Revolution, 1787-99 - Soboul.pdf
 history/france/Strange Defeat - Bloch.pdf
@@ -278,15 +278,15 @@ history/usa/indigenous/1493 - Uncovering the New World Columbus Created - Mann.p
 history/usa/race/The Wages of Whiteness - Roediger.pdf
 history/ussr/carr/Foundations of a Planned Economy 1926–29 1-1 - Carr.pdf
 history/ussr/carr/Foundations of a Planned Economy 1926–29 1-2 - Carr.pdf
-history/ussr/carr/Foundations of a Planned Economy 1926–29 3-2 - Carr, Davies.pdf
+history/ussr/carr/Foundations of a Planned Economy 1926–29 3-2 - Carr.pdf
 history/ussr/carr/Foundations of a Planned Economy 1926–29 3-3 - Carr.pdf
 history/ussr/carr/Socialism in One Country 1924–26 1 - Carr.pdf
 history/ussr/carr/Socialism in One Country 1924–26 2 - Carr.pdf
 history/ussr/carr/Socialism in One Country 1924–26 3-1 - Carr.pdf
 history/ussr/carr/Socialism in One Country 1924–26 3-2 - Carr.pdf
-history/ussr/carr/The Industrialisation of Soviet Russia 1 1929-30 - Carr.pdf
-history/ussr/carr/The Industrialisation of Soviet Russia 2 - Carr.pdf
-history/ussr/carr/The Industrialisation of Soviet Russia 3 - Carr.pdf
+history/ussr/carr/The Industrialisation of Soviet Russia 1 1929-30 - Davies.pdf
+history/ussr/carr/The Industrialisation of Soviet Russia 2 - Davies.pdf
+history/ussr/carr/The Industrialisation of Soviet Russia 3 - Davies.pdf
 history/ussr/economics/The Soviets Monetary Experience - Nenovsky.pdf
 history/ussr/furr/Evidence of Leon Trotsky's Collaboration - Furr.pdf
 history/ussr/furr/The Fraud of the Dewey Commission - Furr.pdf
