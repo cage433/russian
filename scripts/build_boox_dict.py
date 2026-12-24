@@ -27,8 +27,8 @@ SKIP_TAGS = {'dated', 'romanization', 'table-tags', 'inflection-template', 'clas
 INFL = {'nominative', 'genitive', 'dative', 'accusative', 'instrumental', 'prepositional',
         'locative', 'vocative', 'partitive', 'present', 'past', 'future', 'imperative',
         'infinitive', 'participle', 'short-form', 'comparative', 'superlative', 'canonical'}
-CASES = [('nominative', 'N'), ('genitive', 'G'), ('dative', 'D'), ('accusative', 'A'),
-         ('instrumental', 'I'), ('prepositional', 'P')]
+CASES = [('nominative', 'N'), ('accusative', 'A'), ('genitive', 'G'), ('dative', 'D'),
+         ('instrumental', 'I'), ('prepositional', 'P')]   # English-grammar order (Alex)
 PERSONS = [('first-person', 'singular'), ('second-person', 'singular'), ('third-person', 'singular'),
            ('first-person', 'plural'), ('second-person', 'plural'), ('third-person', 'plural')]
 
