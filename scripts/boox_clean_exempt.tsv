@@ -124,3 +124,13 @@ history/ussr/trials/Report of Court Proceedings 1936 - Trotskyite-Zinovievite Te
 history/ussr/trials/Report of Court Proceedings 1937 - Anti-Soviet Trotskyite Centre - USSR.pdf	labels-check	# labels verified by hand (renders / decoded folios); printed numbers unreadable to the automatic check
 economics/Marx/Wage-Labour and Capital & Value, Price, and Profit - Marx.pdf	labels-check	# Book Two spread labels carry a "VPP" prefix (hand-verified); the check reads only bare numbers
 maths/puzzles/Canterbury Puzzles - Dudeney.pdf	labels	# ebook conversion, no printed page numbers
+fiction/shakespeare/A Midsummer Night's Dream - Shakespeare.pdf	labels	# ebook without printed page numbers
+fiction/shakespeare/Othello - Shakespeare.pdf	labels	# reflowed ebook without printed page numbers
+fiction/shakespeare/Coriolanus - Shakespeare.pdf	labels-check	# labels verified against renders; printed numbers mostly absent from the scan OCR
+fiction/shakespeare/Julius Caesar - Shakespeare.pdf	labels-check	# labels verified against renders; printed numbers mostly absent from the scan OCR
+fiction/shakespeare/King Henry IV, Part 2 - Shakespeare.pdf	labels-check	# labels verified against renders; printed numbers mostly absent from the scan OCR
+fiction/shakespeare/King Henry VI, Part 3 - Shakespeare.pdf	labels-check	# labels verified against renders; printed numbers mostly absent from the scan OCR
+fiction/shakespeare/Macbeth - Shakespeare.pdf	labels-check	# labels verified against renders; printed numbers mostly absent from the scan OCR
+fiction/shakespeare/The Comedy of Errors - Shakespeare.pdf	labels-check	# labels verified against renders; printed numbers mostly absent from the scan OCR
+fiction/shakespeare/The Merchant of Venice - Shakespeare.pdf	labels-check	# labels verified against renders; printed numbers mostly absent from the scan OCR
+fiction/shakespeare/The Merry Wives of Windsor - Shakespeare.pdf	labels-check	# labels verified against renders; printed numbers mostly absent from the scan OCR

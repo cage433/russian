@@ -399,3 +399,46 @@ maths/probability/Integration and Probability - Malliavin.pdf
 maths/probability/Measure Theory - Halmos.pdf
 maths/probability/Measure and Category - Oxtoby.pdf
 maths/probability/Principles of Random Walk - Spitzer.pdf
+fiction/shakespeare/King Henry IV, Part 2 - Shakespeare.pdf
+fiction/shakespeare/The Taming of the Shrew - Shakespeare.pdf
+fiction/shakespeare/The Two Gentlemen of Verona - Shakespeare.pdf
+fiction/shakespeare/The Two Noble Kinsmen - Shakespeare, Fletcher.pdf
+fiction/shakespeare/Titus Andronicus - Shakespeare.pdf
+fiction/shakespeare/Troilus and Cressida - Shakespeare.pdf
+fiction/shakespeare/Twelfth Night - Shakespeare.pdf
+fiction/shakespeare/A Midsummer Night's Dream - Shakespeare.pdf
+fiction/shakespeare/All's Well That Ends Well - Shakespeare.pdf
+fiction/shakespeare/Antony and Cleopatra - Shakespeare.pdf
+fiction/shakespeare/As You Like It - Shakespeare.pdf
+fiction/shakespeare/Coriolanus - Shakespeare.pdf
+fiction/shakespeare/Cymbeline - Shakespeare.pdf
+fiction/shakespeare/Double Falsehood - Theobald.pdf
+fiction/shakespeare/Hamlet - Shakespeare.pdf
+fiction/shakespeare/Julius Caesar - Shakespeare.pdf
+fiction/shakespeare/King Richard III - Shakespeare.pdf
+fiction/shakespeare/Love's Labour's Lost - Shakespeare.pdf
+fiction/shakespeare/Macbeth - Shakespeare.pdf
+fiction/shakespeare/Measure for Measure - Shakespeare.pdf
+fiction/shakespeare/Much Ado About Nothing - Shakespeare.pdf
+fiction/shakespeare/Othello - Shakespeare.pdf
+fiction/shakespeare/Pericles - Shakespeare.pdf
+fiction/shakespeare/Romeo and Juliet - Shakespeare.pdf
+fiction/shakespeare/Shakespeare's Sonnets - Shakespeare.pdf
+fiction/shakespeare/King Edward III - Shakespeare.pdf
+fiction/shakespeare/King Henry IV, Part 1 - Shakespeare.pdf
+fiction/shakespeare/King Henry V - Shakespeare.pdf
+fiction/shakespeare/King Henry VI, Part 1 - Shakespeare.pdf
+fiction/shakespeare/King Henry VI, Part 2 - Shakespeare.pdf
+fiction/shakespeare/King Henry VIII - Shakespeare.pdf
+fiction/shakespeare/King John - Shakespeare.pdf
+fiction/shakespeare/King Lear - Shakespeare.pdf
+fiction/shakespeare/King Richard II - Shakespeare.pdf
+fiction/shakespeare/Shakespeare's Poems - Shakespeare.pdf
+fiction/shakespeare/Sir Thomas More - Munday, Shakespeare.pdf
+fiction/shakespeare/King Henry VI, Part 3 - Shakespeare.pdf
+fiction/shakespeare/The Comedy of Errors - Shakespeare.pdf
+fiction/shakespeare/Timon of Athens - Shakespeare.pdf
+fiction/shakespeare/The Merry Wives of Windsor - Shakespeare.pdf
+fiction/shakespeare/The Tempest - Shakespeare.pdf
+fiction/shakespeare/The Winter's Tale - Shakespeare.pdf
+fiction/shakespeare/The Merchant of Venice - Shakespeare.pdf
