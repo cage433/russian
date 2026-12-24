@@ -104,14 +104,14 @@ def forms_html(e, forms):
         if rows:
             has_sg = any(r[1] for r in rows); has_pl = any(r[2] for r in rows)
             pad = lambda x: f'<td style="padding:2px 6px">&nbsp;{x}&nbsp;</td>'   # Boox ignores cellpadding
-            head = '<tr><td></td>' + (pad('<b>sg</b>') if has_sg else '') + (pad('<b>pl</b>') if has_pl else '') + '</tr>'
-            body = ''.join('<tr>' + pad(f'<b>{c}</b>') + (pad(sg) if has_sg else '')
+            head = '<tr><td></td>' + (pad('<b><i>sg</i></b>') if has_sg else '') + (pad('<b><i>pl</i></b>') if has_pl else '') + '</tr>'
+            body = ''.join('<tr>' + pad(f'<b><i>{c}</i></b>') + (pad(sg) if has_sg else '')
                            + (pad(pl) if has_pl else '') + '</tr>' for c, sg, pl in rows)
             return f'<table border="1" cellpadding="4" style="border-collapse:collapse">{head}{body}</table>'
     elif pos == 'verb':
         # Laid out like Wiktionary's ru-conj table.
         td = lambda x, extra='': f'<td{extra} style="padding:2px 6px">&nbsp;{x or "—"}&nbsp;</td>'
-        th = lambda x, extra='': f'<td{extra} style="padding:2px 6px">&nbsp;<b>{x}</b>&nbsp;</td>'
+        th = lambda x, extra='': f'<td{extra} style="padding:2px 6px">&nbsp;<b><i>{x}</i></b>&nbsp;</td>'
         tr = lambda *cells: '<tr>' + ''.join(cells) + '</tr>'
         # An empty thin row between sections: with border=1 it draws as a double line,
         # which survives a renderer that ignores CSS borders.
@@ -133,8 +133,8 @@ def forms_html(e, forms):
         for i, who in enumerate(('я', 'ты', 'он / она́ / оно́', 'мы', 'вы', 'они́')):
             rows.append(tr(th(who), *[td(f[i]) for _, f in cols]))
         rows.append(gap)
-        rows.append(tr(th(''), th('singular'), th('plural')))
-        rows.append(tr(th('imperative'), td(pick(tab, {'imperative', 'singular'})),
+        rows.append(tr(th('imperative'), th('singular'), th('plural')))
+        rows.append(tr(th(''), td(pick(tab, {'imperative', 'singular'})),
                        td(pick(tab, {'imperative', 'plural'}))))
         rows.append(gap)
         rows.append(tr(th('past'), th('singular'), th('plural')))
