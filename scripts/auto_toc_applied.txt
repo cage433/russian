@@ -180,3 +180,4 @@ maths/other/Buildings - Abramenko.pdf
 maths/other/Theory of Bergman Spaces - Hedenmalm, Korenblum, Zhu.pdf
 maths/sets and logic/Introduction to Coding Theory - Lint.pdf
 economics/marxist/Capitalist Crises - Britton.pdf
+history/communism/Anton Pannekoek and the Socialism of Workers Self Emancipation - Gerber.pdf
