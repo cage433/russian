@@ -95,14 +95,18 @@ def forms_html(e, forms):
     pos, lines = e['pos'], []
     tab = [(f, t) for f, t in forms if 'canonical' not in t]
     if pos in ('noun', 'name') and any('instrumental' in t for _, t in tab):
-        for num, lab in (('singular', 'sg'), ('plural', 'pl')):
-            cells = []
-            for case, c in CASES:
-                w = pick(tab, {case, num}, ('vocative',))
-                if w:
-                    cells.append(f'{c} {w}')
-            if cells:
-                lines.append(f'<b>{lab}</b> ' + ' · '.join(cells))
+        rows = []
+        for case, c in CASES:
+            sg = pick(tab, {case, 'singular'}, ('vocative',))
+            pl = pick(tab, {case, 'plural'}, ('vocative',))
+            if sg or pl:
+                rows.append((c, sg, pl))
+        if rows:
+            has_sg = any(r[1] for r in rows); has_pl = any(r[2] for r in rows)
+            head = '<tr><th></th>' + ('<th>sg</th>' if has_sg else '') + ('<th>pl</th>' if has_pl else '') + '</tr>'
+            body = ''.join(f'<tr><td><b>{c}</b></td>' + (f'<td>{sg}</td>' if has_sg else '')
+                           + (f'<td>{pl}</td>' if has_pl else '') + '</tr>' for c, sg, pl in rows)
+            return f'<table border="1" cellpadding="3" style="border-collapse:collapse">{head}{body}</table>'
     elif pos == 'verb':
         fin = [(f, t) for f, t in tab if not f.startswith(('бу́д', 'буд'))]
         for tense, lab in (('present', 'pres'), ('future', 'fut')):
