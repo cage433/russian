@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Build a Russian-English StarDict dictionary for the Boox from kaikki.org's
+Wiktionary extract (https://kaikki.org/dictionary/Russian/).
+
+Each article: stressed headword + gender / aspect (and aspect partners), the
+senses (raw_glosses, which keep labels and government), and a compact set of
+forms (noun case lines, verb present/future, past, imperative, participles;
+adjective nominatives, short forms, comparative).
+
+Lookup: every inflected form is indexed stressed, unstressed, with ё → е and
+capitalised, since the Boox dictionary matches exactly and book text has no
+stress marks. Form-of stub entries (фотографиями = "instrumental plural of …")
+become aliases of their lemma rather than articles of their own.
+
+  scripts/build_boox_dict.py <kaikki.jsonl> <out_dir> [--name "RU-EN Wikt+"] [--only w1,w2,…]
+
+Writes <out_dir>/<name>/<name>.{ifo,idx,dict,syn}; .dict is uncompressed (no
+dictzip here, and a plain gzip .dict.dz is not dictzip).
+"""
+import argparse, html, json, os, re, struct, sys
+from collections import defaultdict
+
+ACC = ('́', '̀')
+PRE_REFORM = re.compile(r'[ѣіѳѵІѢѲѴ̈]|ъ(?=$|[ \-])')
+SKIP_TAGS = {'dated', 'romanization', 'table-tags', 'inflection-template', 'class',
+             'alternative', 'error-unknown-tag', 'obsolete', 'archaic', 'pre-reform'}
+INFL = {'nominative', 'genitive', 'dative', 'accusative', 'instrumental', 'prepositional',
+        'locative', 'vocative', 'partitive', 'present', 'past', 'future', 'imperative',
+        'infinitive', 'participle', 'short-form', 'comparative', 'superlative', 'canonical'}
+CASES = [('nominative', 'N'), ('genitive', 'G'), ('dative', 'D'), ('accusative', 'A'),
+         ('instrumental', 'I'), ('prepositional', 'P')]
+PERSONS = [('first-person', 'singular'), ('second-person', 'singular'), ('third-person', 'singular'),
+           ('first-person', 'plural'), ('second-person', 'plural'), ('third-person', 'plural')]
+
+
+def unstress(s):
+    for a in ACC:
+        s = s.replace(a, '')
+    return s
+
+
+def mono(s):
+    """Drop the stress mark from single-syllable words (дру́г -> друг)."""
+    words = s.split(' ')
+    return ' '.join(unstress(w) if len(re.findall('[аеёиоуыэюяАЕЁИОУЫЭЮЯ]', w)) <= 1 else w for w in words)
+
+
+def variants(s):
+    v = {s, unstress(s)}
+    v |= {x.replace('ё', 'е').replace('Ё', 'Е') for x in v}
+    v |= {x[:1].upper() + x[1:] for x in v}
+    return {x for x in v if x}
+
+
+def good_forms(e):
+    out = []
+    for f in e.get('forms', []):
+        form, tags = f.get('form', ''), set(f.get('tags') or [])
+        if not form or form in ('-', '—') or tags & SKIP_TAGS:
+            continue
+        if re.search(r'[ъѣіѳѵ]$|[ѣіѳѵ]', form):          # pre-reform spelling
+            continue
+        if re.search(r'[A-Za-z]', unstress(form)):        # untagged romanisation
+            continue
+        out.append((mono(form), tags))
+    return out
+
+
+def pick(forms, need, avoid=()):
+    seen = []
+    for form, tags in forms:
+        if need <= tags and not (tags & set(avoid)) and form not in seen:
+            seen.append(form)
+    return ', '.join(seen)
+
+
+def head_info(e):
+    """'соба́ка • (sobáka) f anim (genitive …)' -> ('соба́ка', 'f anim')."""
+    for h in e.get('head_templates', []):
+        exp = h.get('expansion') or ''
+        m = re.match(r'(.+?) • \([^)]*\)\s*(.*)$', exp)
+        if m:
+            rest = m.group(2)
+            depth, cut = 0, len(rest)
+            for i, ch in enumerate(rest):           # stop at the first top-level '('
+                if ch == '(' and depth == 0:
+                    cut = i
+                    break
+            return m.group(1).strip(), rest[:cut].strip()
+    canon = next((f['form'] for f in e.get('forms', []) if 'canonical' in (f.get('tags') or [])), e['word'])
+    return canon, ''
+
+
+def forms_html(e, forms):
+    pos, lines = e['pos'], []
+    tab = [(f, t) for f, t in forms if 'canonical' not in t]
+    if pos in ('noun', 'name') and any('instrumental' in t for _, t in tab):
+        for num, lab in (('singular', 'sg'), ('plural', 'pl')):
+            cells = []
+            for case, c in CASES:
+                w = pick(tab, {case, num}, ('vocative',))
+                if w:
+                    cells.append(f'{c} {w}')
+            if cells:
+                lines.append(f'<b>{lab}</b> ' + ' · '.join(cells))
+    elif pos == 'verb':
+        fin = [(f, t) for f, t in tab if not f.startswith(('бу́д', 'буд'))]
+        for tense, lab in (('present', 'pres'), ('future', 'fut')):
+            cells = [pick(fin, {p, n, tense}) for p, n in PERSONS]
+            if any(cells):
+                lines.append(f'<b>{lab}</b> ' + ', '.join(c for c in cells if c))
+        past = [pick(fin, {g, 'past', 'singular'}) for g in ('masculine', 'feminine', 'neuter')]
+        past.append(pick(fin, {'past', 'plural'}))
+        if any(past):
+            lines.append('<b>past</b> ' + ', '.join(c for c in dict.fromkeys(past) if c))
+        imp = [pick(fin, {'imperative', 'singular'}), pick(fin, {'imperative', 'plural'})]
+        if any(imp):
+            lines.append('<b>imper</b> ' + ', '.join(c for c in imp if c))
+        parts = []
+        for need, lab in (({'active', 'present'}, 'act pres'), ({'active', 'past'}, 'act past'),
+                          ({'passive', 'present'}, 'pass pres'), ({'passive', 'past'}, 'pass past'),
+                          ({'adverbial', 'present'}, 'adv pres'), ({'adverbial', 'past'}, 'adv past')):
+            w = pick(fin, need | {'participle'})
+            if w:
+                parts.append(f'{lab} {w}')
+        if parts:
+            lines.append('<b>part</b> ' + ' · '.join(parts))
+    elif pos == 'adj':
+        nom = [pick(tab, {g, 'nominative'}, ('accusative',)) for g in ('masculine', 'feminine', 'neuter')]
+        nom.append(pick(tab, {'nominative', 'plural'}, ('accusative',)))
+        if any(nom):
+            lines.append('<b>nom</b> ' + ', '.join(c for c in nom if c))
+        short = [pick(tab, {'short-form', g}) for g in ('masculine', 'feminine', 'neuter')]
+        short.append(pick(tab, {'short-form', 'plural'}))
+        if any(short):
+            lines.append('<b>short</b> ' + ', '.join(c for c in short if c))
+        comp = pick(tab, {'comparative'})
+        if comp:
+            lines.append(f'<b>comp</b> {comp}')
+    return '<br>'.join(lines)
+
+
+def article(e):
+    forms = good_forms(e)
+    head, info = head_info(e)
+    partners = [f for f, t in forms if t & {'perfective', 'imperfective'} and 'canonical' not in t
+                and not t & INFL]
+    head = mono(head)
+    hdr = f'<b>{html.escape(head)}</b> <i>{e["pos"]}{(" · " + html.escape(info)) if info else ""}</i>'
+    if partners and e['pos'] == 'verb':
+        other = 'pf' if 'impf' in info.split() else 'impf'
+        hdr += f' · {other} ' + ', '.join(html.escape(p) for p in dict.fromkeys(partners))
+    senses = []
+    for s in e.get('senses', []):
+        g = (s.get('raw_glosses') or s.get('glosses') or [''])[0]
+        if g and g not in senses:
+            senses.append(g)
+    if not senses:
+        return None
+    body = hdr + '<ol>' + ''.join(f'<li>{html.escape(g)}</li>' for g in senses) + '</ol>'
+    fh = forms_html(e, forms)
+    return body + fh if fh else body
+
+
+def is_stub(e):
+    ss = e.get('senses') or []
+    return bool(ss) and all(s.get('form_of') or 'form-of' in (s.get('tags') or []) for s in ss)
+
+
+def sd_key(b):
+    return (b.lower(), b)          # g_ascii_strcasecmp, then strcmp
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('jsonl'); ap.add_argument('out_dir')
+    ap.add_argument('--name', default='RU-EN Wikt+')
+    ap.add_argument('--only', default='')
+    a = ap.parse_args()
+    only = set(a.only.split(',')) if a.only else None
+
+    articles = defaultdict(list)          # headword -> [html]
+    aliases = defaultdict(set)            # alias form -> {headword}
+    stubs = []                            # (form, [lemma words])
+    with open(a.jsonl, encoding='utf-8') as fh:
+        for line in fh:
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue                  # partial last line while downloading
+            if e.get('lang_code') != 'ru':
+                continue
+            w = e.get('word', '')
+            if PRE_REFORM.search(w):
+                continue
+            if is_stub(e):
+                lem = [unstress(fo['word']) for s in e['senses'] for fo in (s.get('form_of') or []) if fo.get('word')]
+                glosses = [(s.get('raw_glosses') or s.get('glosses') or [''])[0] for s in e['senses']]
+                stubs.append((w, head_info(e)[0], lem, glosses))
+                continue
+            if only is not None and w not in only:
+                continue
+            art = article(e)
+            if not art:
+                continue
+            articles[w].append(art)
+            for form, tags in good_forms(e):
+                if tags & INFL and ' ' not in form:
+                    aliases[form].add(w)
+
+    also = defaultdict(list)
+    for w, stressed, lems, glosses in stubs:
+        for lem in lems:
+            if lem in articles:
+                aliases[w].add(lem); aliases[stressed].add(lem)
+        if w in articles:                 # сорока (magpie) is also gen. of сорок
+            for g in glosses:
+                if g and g not in also[w]:
+                    also[w].append(g)
+    for w, gs in also.items():
+        articles[w].append('<i>also:</i> ' + '; '.join(html.escape(g) for g in gs))
+
+    heads = sorted(articles, key=lambda w: sd_key(w.encode()))
+    pos = {w: i for i, w in enumerate(heads)}
+    d = os.path.join(a.out_dir, a.name); os.makedirs(d, exist_ok=True)
+    base = os.path.join(d, a.name)
+    idx = bytearray()
+    with open(base + '.dict', 'wb') as df:
+        off = 0
+        for w in heads:
+            data = '<hr>'.join(articles[w]).encode()
+            df.write(data)
+            idx += w.encode() + b'\0' + struct.pack('>II', off, len(data))
+            off += len(data)
+    open(base + '.idx', 'wb').write(idx)
+
+    syn = set()
+    for form, ws in aliases.items():
+        for v in variants(form):
+            for w in ws:
+                if v != w:
+                    syn.add((v.encode(), pos[w]))
+    for w in heads:                       # capitalised / ё→е headwords
+        for v in variants(w):
+            if v != w and v not in pos:
+                syn.add((v.encode(), pos[w]))
+    syn = sorted(syn, key=lambda e: (sd_key(e[0]), e[1]))
+    with open(base + '.syn', 'wb') as sf:
+        for v, i in syn:
+            sf.write(v + b'\0' + struct.pack('>I', i))
+    open(base + '.ifo', 'w', encoding='utf-8').write(
+        "StarDict's dict ifo file\nversion=3.0.0\n"
+        f"bookname={a.name}\nwordcount={len(heads)}\nsynwordcount={len(syn)}\n"
+        f"idxfilesize={len(idx)}\nsametypesequence=h\n"
+        "author=Wiktionary contributors (via kaikki.org)\n"
+        "description=CC BY-SA. Built by scripts/build_boox_dict.py\n")
+    print(f'{len(heads)} headwords, {len(syn)} lookup forms -> {d}')
+
+
+if __name__ == '__main__':
+    main()
