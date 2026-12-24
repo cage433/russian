@@ -40,7 +40,9 @@ def norm(s):
 def contents_pages(doc):
     for i in range(min(30, len(doc))):
         lines = [l for l in doc[i].get_text().splitlines() if l.strip()]
-        if any(CONTENTS.match(l) or CONTENTS.match(l.replace(' ', '')) for l in lines[:8]):
+        if any(CONTENTS.match(l) or CONTENTS.match(l.replace(' ', '')) or
+               (len(l.strip()) <= 25 and re.match(r'(?i)\s*(table of\s+)?c\s*o\s*n\s*t\s*e\s*n\s*t\s*s\b', l))
+               for l in lines[:8]):
             pages = [i]
             for j in range(i + 1, min(i + 8, len(doc))):     # continuation pages full of entries
                 if len(parse(doc[j].get_text())) >= 3:
@@ -157,8 +159,10 @@ def build(doc):
                                                     # ISBN lines and OCR junk never verify
     nmapped = sum(1 for t, num in entries if pm.get(num.lower()) is not None)
     bad = [t for t, _ in rows if junk(t)]
-    if bad:
+    if len(bad) > 0.15 * len(rows):
         return None, f'{ok} verified but {len(bad)} untidy titles (e.g. {bad[0][:40]!r})'
+    if bad:                                          # a few junk lines: drop them, keep the rest
+        rows = [r for r in rows if not junk(r[0])]; ok -= len(bad)
     if ok < 5:
         return None, f'{len(entries)} entries parsed, {nmapped} mapped, {ok} verified'
     frac = ok / max(nmapped, 1)

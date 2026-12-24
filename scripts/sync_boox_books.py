@@ -9,6 +9,7 @@ Only *clean* books are synced. Definition (Alex, 2026-12-24):
   text    PDF only: a text layer (OCR) on most pages
   labels  PDF only: page labels, so the reader's page numbers match the print
   name    file named "Title - Author.ext"
+Documents of <= 30 pages (pamphlets, single chapters) don't need a TOC or labels.
 Originals never sync: anything under an `Originals/` folder or named
 `…-original.ext`. Per-book exemptions from a criterion (copybooks have nothing
 to OCR, …) live in scripts/boox_clean_exempt.tsv:  <relpath>\\t<crit>,<crit>  # why
@@ -97,6 +98,8 @@ def check(path, rel, exempt=()):
         return [f'unreadable ({ex.__class__.__name__})']
     if path.lower().endswith('.pdf') and not doc.is_pdf:
         return [f'not really a PDF ({doc.metadata.get("format") or "unknown format"})']
+    if len(doc) <= 30:                              # a pamphlet or single chapter: no TOC / labels needed
+        exempt = set(exempt) | {'toc', 'labels'}
     with doc:
         if 'toc' not in exempt and not doc.get_toc():
             fails.append('toc')

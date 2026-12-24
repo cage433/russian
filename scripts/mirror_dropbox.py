@@ -7,7 +7,7 @@ discrepancies for Alex. Names are compared NFC (macOS stores them decomposed).
 
   scripts/mirror_dropbox.py <folder> [--apply]
 """
-import os, subprocess, sys, unicodedata
+import filecmp, os, subprocess, sys, unicodedata
 N = lambda s: unicodedata.normalize('NFC', s)
 folder = sys.argv[1].strip('/'); apply = '--apply' in sys.argv
 P = os.path.expanduser(f'~/Proton Drive/books/{folder}/'); D = os.path.expanduser(f'~/Dropbox/books/{folder}/')
@@ -22,7 +22,7 @@ for l in out:
             problems.append(f'only in Dropbox: {folder}/{rel}')
     elif l.startswith('>f') and 't' in l[2:11]:
         rel = l[12:]; dp, pp = os.path.join(D, rel), os.path.join(P, rel)
-        if os.path.exists(dp) and os.path.getmtime(dp) > os.path.getmtime(pp) + 2:
+        if os.path.exists(dp) and os.path.getmtime(dp) > os.path.getmtime(pp) + 2 and not filecmp.cmp(dp, pp, shallow=False):
             problems.append(f'newer in Dropbox: {folder}/{rel}')
 print(f'{folder}: {len(out)} changes')
 if problems:
