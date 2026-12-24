@@ -170,7 +170,9 @@ def article(e):
     hdr = f'<b>{html.escape(head)}</b> <i>{e["pos"]}{(" · " + html.escape(info)) if info else ""}</i>'
     if partners and e['pos'] == 'verb':
         other = 'pf' if 'impf' in info.split() else 'impf'
-        hdr += f' · {other} ' + ', '.join(html.escape(p) for p in dict.fromkeys(partners))
+        # bword:// is the StarDict convention for a link to another headword.
+        hdr += f' · {other} ' + ', '.join(f'<a href="bword://{html.escape(unstress(p))}">{html.escape(p)}</a>'
+                                          for p in dict.fromkeys(partners))
     senses = []
     for s in e.get('senses', []):
         g = (s.get('raw_glosses') or s.get('glosses') or [''])[0]
