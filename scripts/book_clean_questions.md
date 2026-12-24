@@ -14,3 +14,15 @@ Running log while cleaning the library unattended (started 2026-12-24). Each ite
 ## Decisions taken without you (check when back)
 - Fiction TOCs applied as proposed: Stapledon ×2 (chapters), Starfish (3 levels), Wizard of the Crow
   (NCX made visible: spine toc attr + front matter regrouped + section labels tidied).
+- **comics/Asterix**: 39 `.cbz` comic archives — outside the PDF/EPUB definition, not synced. Want them on
+  the Boox (NeoReader opens CBZ)?
+- texts: Lenin/MECW/Stalin/Mao volumes renamed `Collected Works NN - Lenin.pdf`, `Collected Works NN - Marx,
+  Engels.pdf`, `Works NN - Stalin.pdf`, `Selected Works N - Mao.pdf`. MECW 8/11/31/35/36/37 had wrong page
+  labels (≈1% match) — regenerated (96–100%). *Accumulation of Capital* labels had a literal "<FEFF>" prefix — stripped.
+
+## Progress
+- russian, philosophy, fiction (bar Spin), texts (bar Essential Rosa Luxemburg: OCR done, TOC pending): clean, mirrored to Dropbox.
+- Next: theory → history → economics → maths. TOCs for these are built by `scripts/auto_toc.py` (printed contents
+  page parsed, entries verified against the target pages); books it can't do confidently are listed below.
+
+## Books still needing a TOC (auto_toc couldn't do them confidently)
