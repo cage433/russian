@@ -113,6 +113,9 @@ def forms_html(e, forms):
         td = lambda x, extra='': f'<td{extra} style="padding:2px 6px">&nbsp;{x or "—"}&nbsp;</td>'
         th = lambda x, extra='': f'<td{extra} style="padding:2px 6px">&nbsp;<b>{x}</b>&nbsp;</td>'
         tr = lambda *cells: '<tr>' + ''.join(cells) + '</tr>'
+        # An empty thin row between sections: with border=1 it draws as a double line,
+        # which survives a renderer that ignores CSS borders.
+        gap = '<tr><td colspan="3" style="height:3px;padding:0;font-size:2px"></td></tr>'
         pres = [pick(tab, {p, n, 'present'}) for p, n in PERSONS]
         fut = [pick(tab, {p, n, 'future'}) for p, n in PERSONS]
         if not any(pres) and not any(fut):
@@ -120,16 +123,20 @@ def forms_html(e, forms):
         cols = [(lab, f) for lab, f in (('present', pres), ('future', fut)) if any(f)]
         span = f' colspan="{len(cols)}"' if len(cols) > 1 else ''
         rows = [tr(th('infinitive'), td(pick(tab, {'infinitive'}), span))]
-        rows.append(tr(th(''), th('present'), th('past')))
+        rows.append(gap)
+        rows.append(tr(th('participles'), th('present'), th('past')))
         for kind in ('active', 'passive', 'adverbial'):
             rows.append(tr(th(kind), td(pick(tab, {kind, 'present', 'participle'})),
                            td(pick(tab, {kind, 'past', 'participle'}))))
+        rows.append(gap)
         rows.append(tr(th(''), *[th(lab) for lab, _ in cols]))
         for i, who in enumerate(('я', 'ты', 'он / она́ / оно́', 'мы', 'вы', 'они́')):
             rows.append(tr(th(who), *[td(f[i]) for _, f in cols]))
+        rows.append(gap)
         rows.append(tr(th(''), th('singular'), th('plural')))
         rows.append(tr(th('imperative'), td(pick(tab, {'imperative', 'singular'})),
                        td(pick(tab, {'imperative', 'plural'}))))
+        rows.append(gap)
         rows.append(tr(th('past'), th('singular'), th('plural')))
         pl = pick(tab, {'past', 'plural'})
         for j, (g, lab) in enumerate((('masculine', 'm (я, ты, он)'), ('feminine', 'f (я, ты, она́)'),
