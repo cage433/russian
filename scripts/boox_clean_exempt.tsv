@@ -10,3 +10,6 @@ philosophy/hegel/Hegel - Phenomenology and System - Harris.pdf	labels	# two-page
 russian/courses/В пути - Kagan, Miller, Kudyma.pdf	labels	# ~2 PDF pages per printed page
 russian/Roots of the Russian Language - Patrick.pdf	labels-check	# labels verified by eye (p.24 = idx 30); OCR layout hides the printed numbers from detection
 philosophy/kant/Immanuel Kant - Goldmann.pdf	labels-check	# labels verified by eye (51, 151); single-digit footnote numbers fool the agreement check
+fiction/sci fi/other/Last and First Men - Stapledon.pdf	labels	# ebook-style PDF: no printed page numbers
+fiction/sci fi/other/Star Maker - Stapledon.pdf	labels	# ebook-style PDF: no printed page numbers
+fiction/sci fi/post colonial/This Is How You Lose the Time War - El-Mohtar, Gladstone.pdf	labels	# ebook-style PDF: no printed page numbers
