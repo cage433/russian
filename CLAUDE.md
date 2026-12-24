@@ -24,7 +24,7 @@ series. Words the textbooks teach that aren't already known get authored as flas
   2026-08-30, backed out): with notifications ruled out, a scheduled run means reading a log,
   which is no less work than running the thing by hand — and its silent fixes aren't worth a
   job whose failures you'd only find by looking.
-- **Source PDFs**: `~/Proton Drive/books/russian/courses/Точка Ру/` (originals in `Originals/`; mirrored to `~/Dropbox/books/russian/courses/Точка Ру/` without them) → `B1.1/`, `B1.2/`, `B2.1/` each hold `<lvl> учебник.pdf` (textbook) + `<lvl> раб-тет.pdf` (workbook). B1.x textbooks are OCR'd scans (stress letters mangled — use OCR to identify *which* words, author spelling/stress yourself); B2.1 is clean vector text.
+- **Source PDFs**: `~/Proton Drive/books/russian/courses/Точка Ру/` (mirrored to `~/Dropbox/books/russian/courses/Точка Ру/`; the pre-cleaning originals were moved out of cloud storage to `~/tmp/book-originals/` on 2026-12-24 for Alex to check — they may since have been deleted) → `B1.1/`, `B1.2/`, `B2.1/` each hold `Точка Ру <lvl> учебник - <authors>.pdf` (textbook) + `Точка Ру <lvl> рабочая тетрадь - <authors>.pdf` (workbook) — renamed 2026-12-24 to the library's "Title - Author" rule (were `<lvl> учебник.pdf` / `<lvl> раб-тет.pdf`; old→new in `scripts/book_clean_plan.tsv`); e.g. `B2.1/Точка Ру B2.1 учебник - Dolmatova.pdf`. They carry page labels, so a PDF reader's page numbers match the printed ones (the PDF index is still printed − 1 for B2.1). B1.x textbooks are OCR'd scans (stress letters mangled — use OCR to identify *which* words, author spelling/stress yourself); B2.1 is clean vector text.
 
 ## Decks
 - Pre-existing (the user's own): `Vocab::10000 words` (the main frequency deck). It has review history — never delete/merge-away history carelessly.
@@ -581,7 +581,7 @@ when a sentence must reach beyond it, **gloss the unfamiliar word inline** (Engl
   colour, which can't be applied to a page-level CMYK transparency group, so Ghostscript drops
   that page's content and keeps only the watermark. That blanked 50 of the 128 textbook pages
   on 1 Jul 2026, and the B2.1 build read the damaged copy. The source PDFs in
-  `Точка Ру/Originals/` are intact. The 3 Oct replacement used
+  `Точка Ру/Originals/` were intact (moved to `~/tmp/book-originals/` on 2026-12-24). The 3 Oct replacement used
   `-sColorConversionStrategy=LeaveColorUnchanged -dPassThroughJPEGImages=false` with 150 dpi
   downsampling, followed by a PyMuPDF `save(garbage=4, deflate=True)`, because Ghostscript
   writes mesh shadings uncompressed. After compressing any PDF, compare it with the original

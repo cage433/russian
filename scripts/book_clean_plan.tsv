@@ -1,0 +1,65 @@
+# Clean-up plan for the books library (scripts/book_clean.py applies it; kept as the old->new record).
+# old relpath	new filename (same folder)	title	author
+russian/2000 Most Common Russian Words in Context.pdf	2000 Most Common Russian Words in Context - Lingo Mastery.pdf	2000 Most Common Russian Words in Context	Lingo Mastery
+russian/Readings in Russian History.pdf	Readings in Russian History - Stilman.pdf	Readings in Russian History	Leon Stilman
+russian/Roots of the Russian Language.pdf	Roots of the Russian Language - Patrick.pdf	Roots of the Russian Language	George Z. Patrick
+russian/Routledge Intensive Russian Course.pdf	Routledge Intensive Russian Course - Aizlewood.pdf	Routledge Intensive Russian Course	Robin Aizlewood
+russian/Russian Language for Postgraduate Researchers Intermediate to Advanced.pdf	Russian Language for Postgraduate Researchers - Kenton.pdf	Russian Language for Postgraduate Researchers: Intermediate to Advanced	Olga Kenton
+russian/Russian Syntax for Advanced Students.pdf	Russian Syntax for Advanced Students - Rojavin.pdf	Russian Syntax for Advanced Students	Marina Rojavin
+russian/The Russian language a brief history.pdf	The Russian Language, a Brief History - Vinokur.pdf	The Russian Language: A Brief History	G. O. Vinokur
+russian/Ultimate Russian - Advanced.pdf	Ultimate Russian Advanced - Blanshei.pdf	Ultimate Russian: Advanced	Jack Blanshei
+russian/courses/Let's Go! Поехали!.pdf	Let's Go! Поехали! - Чернышов.pdf	Поехали! Русский язык для взрослых. Начальный курс	Станислав Чернышов
+russian/courses/Russian from Intermediate to Advanced.pdf	Russian from Intermediate to Advanced - Kagan, Kudyma, Miller.pdf	Russian: From Intermediate to Advanced	Olga E. Kagan, Anna S. Kudyma, Frank J. Miller
+russian/courses/The New Penguin Russian Course.pdf	The New Penguin Russian Course - Brown.pdf	The New Penguin Russian Course	Nicholas J. Brown
+russian/courses/В Пути Russian Grammar in Context.pdf	В пути - Kagan, Miller, Kudyma.pdf	В пути: Russian Grammar in Context	Olga Kagan, Frank Miller, Ganna Kudyma
+russian/courses/Точка Ру/B1.1/B1.1 учебник.pdf	Точка Ру B1.1 учебник - Dolmatova, Novacac.pdf	Точка Ру B1.1: Учебник	Olia Dolmatova, Ekaterina Novacac
+russian/courses/Точка Ру/B1.1/B1.1 раб-тет.pdf	Точка Ру B1.1 рабочая тетрадь - Dolmatova, Novacac.pdf	Точка Ру B1.1: Рабочая тетрадь	Olia Dolmatova, Ekaterina Novacac
+russian/courses/Точка Ру/B1.2/B1.2 учебник.pdf	Точка Ру B1.2 учебник - Dolmatova.pdf	Точка Ру B1.2: Учебник	Olia Dolmatova
+russian/courses/Точка Ру/B1.2/B1.2 раб-тет.pdf	Точка Ру B1.2 рабочая тетрадь - Dolmatova.pdf	Точка Ру B1.2: Рабочая тетрадь	Olia Dolmatova
+russian/courses/Точка Ру/B2.1/B2.1 учебник.pdf	Точка Ру B2.1 учебник - Dolmatova.pdf	Точка Ру B2.1: Учебник	Olia Dolmatova
+russian/courses/Точка Ру/B2.1/B2.1 раб-тет.pdf	Точка Ру B2.1 рабочая тетрадь - Dolmatova.pdf	Точка Ру B2.1: Рабочая тетрадь	Olia Dolmatova
+russian/exercises/Русский язык в упражнениях.pdf	Русский язык в упражнениях - Хавронина, Широченская.pdf	Русский язык в упражнениях	С. А. Хавронина, А. И. Широченская
+russian/grammar/A Comprehensive Russian Grammar.pdf	A Comprehensive Russian Grammar - Wade.pdf	A Comprehensive Russian Grammar	Terence Wade
+russian/grammar/Modern Russian - an advanced grammar course.pdf	Modern Russian - An Advanced Grammar Course - Offord.pdf	Modern Russian: An Advanced Grammar Course	Derek Offord
+russian/grammar/Modern Russian Grammar A Practical Guide.pdf	Modern Russian Grammar - Dunn, Khairov.pdf	Modern Russian Grammar: A Practical Guide	John Dunn, Shamil Khairov
+russian/grammar/Modern Russian grammar workbook.pdf	Modern Russian Grammar Workbook - Dunn, Khairov.pdf	Modern Russian Grammar Workbook	John Dunn, Shamil Khairov
+russian/handwriting/A Basic Russian Cursive Method.pdf	A Basic Russian Cursive Method - Préposition.pdf	A Basic Russian Cursive Method	Préposition
+russian/parallel texts/Reading Chekhov’s Stories in Russian - I.pdf	Reading Chekhov's Stories in Russian 1 - Pettus.pdf	Reading Chekhov's Stories in Russian, Volume 1	Mark R. Pettus
+russian/parallel texts/Reading Chekhov's Stories in Russian - 2.pdf	Reading Chekhov's Stories in Russian 2 - Pettus.pdf	Reading Chekhov's Stories in Russian, Volume 2	Mark R. Pettus
+russian/parallel texts/Reading The Death of Ivan Ilyich in Russian.pdf	Reading Tolstoy's The Death of Ivan Ilyich in Russian - Pettus.pdf	Reading Tolstoy's The Death of Ivan Ilyich in Russian	Mark R. Pettus
+russian/parallel texts/Russian Through Poems and Paintings - 3.pdf	Russian Through Poems and Paintings 3 - Pettus.pdf	Russian, Book 3: Russian Through Poems and Paintings	Mark R. Pettus
+russian/parallel texts/Russian Through Poems and Paintings - 4.pdf	Russian Through Poems and Paintings 4 - Pettus.pdf	Russian, Book 4: Russian Through Poems and Paintings	Mark R. Pettus
+russian/parallel texts/Russian Through Propaganda - 1.pdf	Russian Through Propaganda 1 - Pettus.pdf	Russian, Book 1: Russian Through Propaganda	Mark R. Pettus
+russian/parallel texts/Russian Through Propaganda - 2.pdf	Russian Through Propaganda 2 - Pettus.pdf	Russian, Book 2: Russian Through Propaganda	Mark R. Pettus
+philosophy/greek/A History of Greek Philosophy 1 - Guthrie.pdf		A History of Greek Philosophy, Volume 1: The Earlier Presocratics and the Pythagoreans	W. K. C. Guthrie
+philosophy/greek/A History of Greek Philosophy 2 - Guthrie.pdf		A History of Greek Philosophy, Volume 2: The Presocratic Tradition from Parmenides to Democritus	W. K. C. Guthrie
+philosophy/greek/Early Greek Philosophy - Barnes.pdf		Early Greek Philosophy	Jonathan Barnes
+philosophy/greek/Parmenides - Plato, Gill.pdf		Parmenides	Plato, Mary Louise Gill, Paul Ryan
+philosophy/greek/Sophist - Plato, White.epub		Sophist	Plato
+philosophy/greek/The Cambridge Companion to Early Greek Philosophy.pdf	The Cambridge Companion to Early Greek Philosophy - Long.pdf	The Cambridge Companion to Early Greek Philosophy	A. A. Long (ed.)
+philosophy/greek/The Presocratic Philosophers - Kirk.pdf		The Presocratic Philosophers	G. S. Kirk, J. E. Raven, M. Schofield
+philosophy/hegel/A Hegel Dictionary - Inwood.epub		A Hegel Dictionary	Michael Inwood
+philosophy/hegel/Genesis and Structure of Hegel's Phenomenology of Spirit - Heckman.pdf	Genesis and Structure of Hegel's Phenomenology of Spirit - Hyppolite.pdf	Genesis and Structure of Hegel's Phenomenology of Spirit	Jean Hyppolite
+philosophy/hegel/Hegel - A Biography - Pinkard.pdf		Hegel: A Biography	Terry Pinkard
+philosophy/hegel/Hegel - Beiser.pdf		Hegel	Frederick Beiser
+philosophy/hegel/Hegel - Phenomenology and System - Harris.pdf		Hegel: Phenomenology and System	H. S. Harris
+philosophy/hegel/Hegel - Taylor.pdf		Hegel	Charles Taylor
+philosophy/hegel/Hegel Contra Sociology - Rose.epub		Hegel Contra Sociology	Gillian Rose
+philosophy/hegel/Hegel's World Revolutions - Bourke.epub		Hegel's World Revolutions	Richard Bourke
+philosophy/hegel/Introduction to the Reading of Hegel - Kojève.pdf		Introduction to the Reading of Hegel	Alexandre Kojève
+philosophy/hegel/Phenomenology of spirit - Hegel.epub	Phenomenology of Spirit - Hegel.epub	Phenomenology of Spirit	G. W. F. Hegel
+philosophy/hegel/Studies In Hegelian Cosmology - McTaggart.pdf	Studies in Hegelian Cosmology - McTaggart.pdf	Studies in Hegelian Cosmology	J. M. E. McTaggart
+philosophy/hegel/Studies in the Hegelian dialectic - McTaggart.pdf	Studies in the Hegelian Dialectic - McTaggart.pdf	Studies in the Hegelian Dialectic	J. M. E. McTaggart
+philosophy/hegel/The Hegel Dictionary - Magee.pdf		The Hegel Dictionary	Glenn Alexander Magee
+philosophy/hegel/The Logic of Desire - An Introduction to Hegel's Phenomenology of spirit - Kalkavage.pdf	The Logic of Desire - An Introduction to Hegel's Phenomenology of Spirit - Kalkavage.pdf	The Logic of Desire: An Introduction to Hegel's Phenomenology of Spirit	Peter Kalkavage
+philosophy/hegel/The Routledge Guidebook to Hegels Phenomenology of Spirit.epub	The Routledge Guidebook to Hegel's Phenomenology of Spirit - Stern.epub	The Routledge Guidebook to Hegel's Phenomenology of Spirit	Robert Stern
+philosophy/kant/Immanuel Kant - Goldmann.pdf		Immanuel Kant	Lucien Goldmann
+philosophy/kant/Kant's Critique of Pure Reason - A Critical Guide.pdf	Kant's Critique of Pure Reason - A Critical Guide - O'Shea.pdf	Kant's Critique of Pure Reason: A Critical Guide	James R. O'Shea (ed.)
+philosophy/marx and marxist/History and Class Conciousness - Lukacs.epub	History and Class Consciousness - Lukacs.epub	History and Class Consciousness	Georg Lukács
+philosophy/marx and marxist/Karl Marx and the Actualization of Philosophy - Schuringa.pdf		Karl Marx and the Actualization of Philosophy	Christoph Schuringa
+philosophy/marx and marxist/Marx's Capital and Hegel's Logic - Moseley, Smith.pdf		Marx's Capital and Hegel's Logic: A Reexamination	Fred Moseley, Tony Smith (eds.)
+philosophy/marx and marxist/Social Structure and Forms of Consciousness 1 - Mészáros.pdf		Social Structure and Forms of Consciousness, Volume 1: The Social Determination of Method	István Mészáros
+philosophy/other/German philosophy 1760-1860 - The Legacy of Idealism - Pinkard.pdf	German Philosophy 1760-1860 - The Legacy of Idealism - Pinkard.pdf	German Philosophy 1760–1860: The Legacy of Idealism	Terry Pinkard
+philosophy/other/Heidegger in Ruins - Wolin.epub		Heidegger in Ruins	Richard Wolin
+philosophy/greek/Early Greek Philosophy - Burnet.pdf		Early Greek Philosophy	John Burnet
+philosophy/other/The Serpent Power - Avalon.pdf		The Serpent Power: The Secrets of Tantric and Shaktic Yoga	Arthur Avalon

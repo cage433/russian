@@ -2,43 +2,99 @@
 """Mirror part of the books library onto the Boox over adb, keeping the folder
 structure:  <source>/<sub>/…  ->  <dest>/<sub>/…  (default /sdcard/Books).
 
-Only *cleaned* books are synced (Alex, 2026-12-24): a .pdf / .epub that is not
-under an `Originals/` folder, not named `…-original.pdf`, and has an embedded TOC (i.e. has been through the
-/book-toc process). Everything else (audio, originals, TOC-less PDFs) is
-reported and skipped.
+Only *clean* books are synced. Definition (Alex, 2026-12-24):
+  toc     an embedded TOC (the /book-toc process)
+  meta    a real title and author in the metadata (not empty, not "test",
+          not ALL CAPS, no "(Author)" or trailing ";")
+  text    PDF only: a text layer (OCR) on most pages
+  labels  PDF only: page labels, so the reader's page numbers match the print
+  name    file named "Title - Author.ext"
+Originals never sync: anything under an `Originals/` folder or named
+`…-original.ext`. Per-book exemptions from a criterion (copybooks have nothing
+to OCR, …) live in scripts/boox_clean_exempt.tsv:  <relpath>\\t<crit>,<crit>  # why
 
-A file is pushed when it is missing on the device or its size differs. With
---delete, device files under <dest>/<sub> that are not in the synced set are
-removed — nothing outside <dest>/<sub> is ever touched.
-
+  scripts/sync_boox_books.py russian --audit       # what fails, no device needed
   scripts/sync_boox_books.py russian [--dry-run] [--delete]
-  scripts/sync_boox_books.py russian/grammar --dry-run
 
+A clean book is pushed when missing on the device or its size differs. With
+--delete, device files under <dest>/<sub> that are not clean books in the
+source are removed; nothing outside <dest>/<sub> is touched.
 Needs USB debug mode on the Boox (Settings: a direct "USB debug mode" toggle).
 """
-import argparse, os, shlex, subprocess, sys
+import argparse, os, re, shlex, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__)); import anki_utils as a; a.use_venv()
 import fitz
 fitz.TOOLS.mupdf_display_errors(False)          # EPUB font warnings, harmless
 
 BOOK_EXT = ('.pdf', '.epub')
+CRITERIA = ('toc', 'meta', 'text', 'labels', 'name')
+EXEMPT_FILE = os.path.join(os.path.dirname(__file__), 'boox_clean_exempt.tsv')
+JUNK = {'', 'test', 'untitled', 'unknown', 'none', 'title', 'author', 'anonymous'}
 
 
-def adb_shell(cmd):
-    r = subprocess.run(['adb', 'shell', cmd], capture_output=True, text=True)
-    return r.returncode, r.stdout, r.stderr
+def exemptions():
+    ex = {}
+    if os.path.exists(EXEMPT_FILE):
+        for line in open(EXEMPT_FILE, encoding='utf-8'):
+            line = line.split('#', 1)[0].rstrip()
+            if '\t' in line:
+                rel, crits = line.split('\t', 1)
+                ex[rel.strip()] = {c.strip() for c in crits.split(',') if c.strip()}
+    return ex
 
 
-def has_toc(path):
+def is_original(rel):
+    return 'Originals' in rel.split(os.sep) or os.path.splitext(rel)[0].lower().endswith('-original')
+
+
+def bad_meta(m):
+    t, au = (m.get('title') or '').strip(), (m.get('author') or '').strip()
+    why = []
+    if t.lower() in JUNK:
+        why.append('no title' if not t else f'junk title "{t}"')
+    elif sum(c.isalpha() for c in t) > 4 and t.upper() == t:
+        why.append('title in capitals')
+    if au.lower() in JUNK:
+        why.append('no author' if not au else f'junk author "{au}"')
+    elif re.search(r'\(author\)|[;,]\s*$', au, re.I):
+        why.append(f'messy author "{au}"')
+    return why
+
+
+def text_fraction(doc):
+    n = len(doc)
+    if n == 0:
+        return 0.0
+    idx = sorted({int(i * (n - 1) / 29) for i in range(30)}) if n > 30 else range(n)
+    return sum(len(doc[i].get_text().strip()) > 50 for i in idx) / len(idx)
+
+
+def check(path, rel, exempt=()):
+    """List of failed criteria, e.g. ['meta: no author', 'labels']."""
+    fails = []
     try:
-        with fitz.open(path) as d:
-            return bool(d.get_toc())
-    except Exception:
-        return False
+        doc = fitz.open(path)
+    except Exception as ex:
+        return [f'unreadable ({ex.__class__.__name__})']
+    with doc:
+        if 'toc' not in exempt and not doc.get_toc():
+            fails.append('toc')
+        if 'meta' not in exempt:
+            fails += ['meta: ' + w for w in bad_meta(doc.metadata or {})]
+        if path.lower().endswith('.pdf'):
+            if 'text' not in exempt and text_fraction(doc) < 0.5:
+                fails.append('text (no OCR layer)')
+            if 'labels' not in exempt and not doc.get_page_labels():
+                fails.append('labels')
+    if 'name' not in exempt and ' - ' not in os.path.splitext(os.path.basename(rel))[0]:
+        fails.append('name (not "Title - Author")')
+    return fails
 
 
 def local_set(src_root, sub):
-    keep, skipped = {}, []
+    """-> (clean {rel: size}, unclean [(rel, fails)], nonbook {dir: n})"""
+    ex = exemptions()
+    clean, unclean, nonbook = {}, [], {}
     for root, dirs, files in os.walk(os.path.join(src_root, sub)):
         dirs[:] = sorted(d for d in dirs if d != 'Originals')
         for f in sorted(files):
@@ -46,15 +102,22 @@ def local_set(src_root, sub):
                 continue
             p = os.path.join(root, f)
             rel = os.path.relpath(p, src_root)
-            if os.path.splitext(f)[0].lower().endswith('-original'):
-                continue                       # 'Mao Works 1-original.pdf': an original, like Originals/
+            if is_original(rel):
+                continue
             if not f.lower().endswith(BOOK_EXT):
-                skipped.append((rel, 'not a book file'))
-            elif not has_toc(p):
-                skipped.append((rel, 'no TOC (not cleaned yet)'))
+                d = os.path.dirname(rel); nonbook[d] = nonbook.get(d, 0) + 1
+                continue
+            fails = check(p, rel, ex.get(rel, set()))
+            if fails:
+                unclean.append((rel, fails))
             else:
-                keep[rel] = os.path.getsize(p)
-    return keep, skipped
+                clean[rel] = os.path.getsize(p)
+    return clean, unclean, nonbook
+
+
+def adb_shell(cmd):
+    r = subprocess.run(['adb', 'shell', cmd], capture_output=True, text=True)
+    return r.returncode, r.stdout, r.stderr
 
 
 def device_set(dest, sub):
@@ -73,34 +136,32 @@ def main():
     ap.add_argument('sub', help='folder under the books root, e.g. russian')
     ap.add_argument('--source', default=os.path.expanduser('~/Proton Drive/books'))
     ap.add_argument('--dest', default='/sdcard/Books')
+    ap.add_argument('--audit', action='store_true', help='report what fails the definition; no device')
     ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--delete', action='store_true', help='remove device files under dest/sub not in the synced set')
+    ap.add_argument('--delete', action='store_true', help='remove device files under dest/sub not clean in the source')
     a_ = ap.parse_args()
     sub = a_.sub.strip('/')
+
+    clean, unclean, nonbook = local_set(a_.source, sub)
+    for rel, fails in unclean:
+        print(f'unclean {rel}: ' + '; '.join(fails))
+    for d, n in nonbook.items():
+        print(f'skip    {d}/  ({n} non-book files)')
+    print(f'{len(clean)} clean, {len(unclean)} not clean yet')
+    if a_.audit:
+        return
 
     r = subprocess.run(['adb', 'get-state'], capture_output=True, text=True)
     if r.stdout.strip() != 'device':
         sys.exit('No Boox over adb: plug it in and turn on USB debug mode.')
-
-    keep, skipped = local_set(a_.source, sub)
     have = device_set(a_.dest, sub)
-    push = [rel for rel, sz in keep.items() if have.get(rel) != sz]
-    extra = sorted(set(have) - set(keep))
-
-    nonbook = {}
-    for rel, why in skipped:
-        if why == 'not a book file':           # one line per folder (audio etc.)
-            nonbook[os.path.dirname(rel)] = nonbook.get(os.path.dirname(rel), 0) + 1
-        else:
-            print(f'skip   {rel}  ({why})')
-    for d, n in nonbook.items():
-        print(f'skip   {d}/  ({n} non-book files)')
+    push = [rel for rel, sz in clean.items() if have.get(rel) != sz]
+    extra = sorted(set(have) - set(clean))
     for rel in push:
-        print(f"{'update' if rel in have else 'new   '} {rel}  ({keep[rel] / 1048576:.1f} MB)")
+        print(f"{'update' if rel in have else 'new   '} {rel}  ({clean[rel] / 1048576:.1f} MB)")
     for rel in extra:
-        print(f"{'delete' if a_.delete else 'extra '} {rel}" + ('' if a_.delete else '  (on device only; --delete removes)'))
-    print(f'{len(keep)} cleaned books, {len(keep) - len(push)} already current, {len(push)} to push, '
-          f'{len(extra)} extra on device, {len(skipped)} skipped')
+        print(f"{'delete' if a_.delete else 'extra '} {rel}" + ('' if a_.delete else '  (--delete removes)'))
+    print(f'{len(clean) - len(push)} already current, {len(push)} to push, {len(extra)} on device but not clean/absent')
     if a_.dry_run:
         return
 
@@ -113,12 +174,11 @@ def main():
         for rel in extra:
             adb_shell(f'rm {shlex.quote(a_.dest + "/" + rel)}')
         adb_shell(f'find {shlex.quote(a_.dest + "/" + sub)} -type d -empty -delete')
-
     after = device_set(a_.dest, sub)
-    bad = [rel for rel, sz in keep.items() if after.get(rel) != sz]
+    bad = [rel for rel, sz in clean.items() if after.get(rel) != sz]
     if bad:
         sys.exit('size mismatch after push: ' + ', '.join(bad))
-    print('verified: every cleaned book is on the device at the right size')
+    print('verified: every clean book is on the device at the right size')
 
 
 if __name__ == '__main__':

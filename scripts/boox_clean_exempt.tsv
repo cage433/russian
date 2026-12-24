@@ -1,0 +1,10 @@
+# Exemptions from the clean-book definition (scripts/sync_boox_books.py): <relpath><TAB><criteria>  # why
+russian/handwriting/A Basic Russian Cursive Method - Préposition.pdf	text	# handwriting copybook: nothing to OCR
+russian/handwriting/Прописи по русскому языку.pdf	labels,meta,name,text	# handwriting copybook: nothing to OCR; copybook: no author, no printed page numbers
+russian/handwriting/Прописи русского алфавита для всех.pdf	labels,meta,name,text	# handwriting copybook: nothing to OCR; copybook: no author, no printed page numbers
+russian/handwriting/Экспресс-прописи русского алфавита.pdf	labels,meta,name,text	# handwriting copybook: nothing to OCR; copybook: no author, no printed page numbers
+russian/2000 Most Common Russian Words in Context - Lingo Mastery.pdf	labels	# ebook conversion: no printed page numbers
+russian/grammar/Modern Russian Grammar - Dunn, Khairov.pdf	labels	# ebook conversion: print pages don't map to PDF pages
+philosophy/hegel/Studies in Hegelian Cosmology - McTaggart.pdf	labels	# Batoche reflowed edition: no print pagination
+philosophy/hegel/Hegel - Phenomenology and System - Harris.pdf	labels	# two-page-spread scan: one PDF page = two printed pages
+russian/courses/В пути - Kagan, Miller, Kudyma.pdf	labels	# ~2 PDF pages per printed page
